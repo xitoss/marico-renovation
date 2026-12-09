@@ -18,8 +18,8 @@
    -------------------------------------------------------------------------- */
 export const company = {
   brandName:   "Best 1 Malaysia",
-  legalName:   "Best 1 Malaysia Sdn. Bhd.",              // DEMO: exact name as on SSM certificate
-  regNo:       "202601000000 (1234567-X)",               // DEMO: SSM registration number
+  legalName:   "Marico Business Services Sdn Bhd",              // DEMO: exact name as on SSM certificate
+  regNo:       "202501053357 (1654763-A)",               // DEMO: SSM registration number
   tagline:     "Building & Renovation Contractor",
   // One or two sentences: used in the footer, Google results and social shares.
   description: "Best 1 Malaysia is a building and renovation contractor delivering commercial fit-outs, construction and whole-building renovation across the Klang Valley.",
@@ -28,24 +28,24 @@ export const company = {
   /* ------------------------------------------------------------------------
      2. CONTACT
      ------------------------------------------------------------------------ */
-  phone:        "+60 3-0000 0000",                       // DEMO: shown on the site, any readable format
-  phoneLink:    "+60300000000",                          // DEMO: same number, digits only with +60, for tap-to-call
-  whatsapp:     "60100000000",                           // DEMO: digits only, starting 60, no + or spaces (for wa.me links)
+  phone:        "+603 6211 5903",                       // DEMO: shown on the site, any readable format
+  phoneLink:    "+601124476789",                          // DEMO: same number, digits only with +60, for tap-to-call
+  whatsapp:     "+601124476789",                           // DEMO: digits only, starting 60, no + or spaces (for wa.me links)
   whatsappText: "Hi Best 1 Malaysia, I'd like to discuss a project.",  // default pre-filled WhatsApp message
-  email:        "projects@best1malaysia.com",            // DEMO: use the company domain, not Gmail
+  email:        "sales@maricobusiness.com",            // DEMO: use the company domain, not Gmail
 
   address: {
-    line1:    "No. 00, Jalan Contoh 1/1",                // DEMO
-    line2:    "Taman Contoh",                            // DEMO
-    postcode: "47300",                                   // DEMO
-    city:     "Petaling Jaya",                           // DEMO
-    state:    "Selangor",                                // DEMO
+    line1:    "J-07-13, Solaris Mont Kiara",                // DEMO
+    line2:    "Jalan Solaris 1, Mont Kiara",                            // DEMO
+    postcode: "50480",                                   // DEMO
+    city:     "Kuala Lumpur",                           // DEMO
+    state:    "Kuala Lumpur",                                // DEMO
     country:  "Malaysia",
   },
   // Google Maps → Share → Embed a map → copy ONLY the src="…" link
-  mapEmbedUrl: "",                                       // DEMO: empty = map hidden
+  mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.693713391317!2d101.6601093!3d3.1750879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc4947d927cd23%3A0x1046743917d437f1!2sMarico%20Business%20Services!5e0!3m2!1sen!2smy!4v1796813007060!5m2!1sen!2smy",                                       // DEMO: empty = map hidden
   // Google Maps → Share → Copy link (opens directions on phones)
-  mapLink:     "",                                       // DEMO
+  mapLink:     "https://maps.app.goo.gl/xizSQFWYdzwuWmFM9",                                       // DEMO
 
   // Each line is shown as written.
   hours: [
@@ -61,9 +61,9 @@ export const company = {
      3. SOCIAL MEDIA — full links. "" = icon hidden.
      ------------------------------------------------------------------------ */
   social: {
-    facebook:  "",                                       // e.g. "https://www.facebook.com/best1malaysia"
+    facebook:  "https://facebook.com/maricobusinessservices",                                       // e.g. "https://www.facebook.com/best1malaysia"
     instagram: "",
-    linkedin:  "",
+    linkedin:  "https://www.linkedin.com/company/maricobusinesssolution",
     tiktok:    "",
     youtube:   "",
   },
@@ -74,10 +74,10 @@ export const company = {
      (from yearFounded) · then the extra items below.
      Only list what you can prove. "" = hidden.
      ------------------------------------------------------------------------ */
-  cidbGrade: "G4",                                       // DEMO: e.g. "G4"; "" until confirmed
+  cidbGrade: "",                                       // DEMO: e.g. "G4"; "" until confirmed
   credentials: [
     { label: "Contractor's All Risk", value: "Fully insured",             icon: "shield-check" },  // DEMO
-    { label: "Site safety",           value: "CIDB Green Card site team", icon: "hard-hat" },      // DEMO
+    { label: "Site safety",           value: "Full Responsibility", icon: "hard-hat" },      // DEMO
   ],
 
   /* ------------------------------------------------------------------------
@@ -115,18 +115,18 @@ export const site = {
 export const about = {
   // Short intro paragraphs at the top of the About page.
   intro: [
-    "DEMO: Best 1 Malaysia was founded to give developers, businesses and property owners one accountable contractor from design to handover.",
-    "DEMO: Today our in-house team and trusted trade partners deliver commercial fit-outs, building works and whole-house renovations across the Klang Valley.",
+    "Best 1 Malaysia was founded to give developers, businesses and property owners one accountable contractor from design to handover.",
+    "Today our in-house team and trusted trade partners deliver commercial fit-outs, building works and whole-house renovations across the Klang Valley.",
   ],
-  mission: "DEMO: To deliver every project safely, on schedule and to the agreed budget, with clear communication from the first site visit to the final handover.",
-  vision:  "DEMO: To be the contractor Malaysian businesses and homeowners trust first for projects that matter.",
+  mission: "To deliver every project safely, on schedule and to the agreed budget, with clear communication from the first site visit to the final handover.",
+  vision:  "To be the contractor Malaysian businesses and homeowners trust first for projects that matter.",
 
   // Company history, oldest first.
   milestones: [
-    { year: 2015, title: "Company founded",          text: "DEMO: Started as a renovation contractor in Petaling Jaya." },
-    { year: 2018, title: "First commercial fit-out", text: "DEMO: Completed our first full office fit-out for a corporate client." },
-    { year: 2021, title: "CIDB upgrade",             text: "DEMO: Upgraded our CIDB grade to take on larger building works." },
-    { year: 2025, title: "100+ projects",            text: "DEMO: Passed 100 completed projects across commercial and residential sectors." },
+    { year: 2015, title: "Company founded",          text: "Started as a renovation contractor in Petaling Jaya." },
+    { year: 2018, title: "First commercial fit-out", text: "Completed our first full office fit-out for a corporate client." },
+    { year: 2021, title: "CIDB upgrade",             text: "Upgraded our CIDB grade to take on larger building works." },
+    { year: 2025, title: "100+ projects",            text: "Passed 100 completed projects across commercial and residential sectors." },
   ],
 
   // Sectors we serve (About → Our expertise).
