@@ -144,17 +144,42 @@ Rectangular chips, 40 px high. Active = navy fill, uses `aria-pressed="true"`.
 
 ---
 
-## 7. Icons
+## 7. Logo
+
+Source artwork: `assets/media/brand/logo.png` (2048 px, as supplied). All other files are traced vectors made from it. Edit the SVGs, never the PNGs, and re-export.
+
+| File | Use |
+|---|---|
+| `logo-horizontal.svg` | **Main logo** on light backgrounds (nav when solid-light, documents) |
+| `logo-horizontal-mono-white.svg` | **Main logo on dark** backgrounds (navy nav, footer, hero overlay) |
+| `logo-horizontal-white.svg` | Colour mark + white text, only on mid-tone or photo backgrounds where the blue still reads |
+| `logo-stacked.svg` / `-white.svg` | Square-ish spaces (social profile, signage, About page) |
+| `logo-mark.svg` / `-white.svg` / `-navy.svg` | B1 symbol alone: favicon, small spaces, watermark |
+| `logo-badge.svg` | The original gold-ring badge, for certificates, stickers, social avatars |
+| `*.png` / `*.webp` | Same designs as raster, for places that can't take SVG (email, Facebook, print supplier) |
+| `favicon/` | `favicon.ico` (also copied to the site root), 16/32/48 PNG, `favicon.svg`, `apple-touch-icon.png` (180), `android-chrome-192/512.png`, `site.webmanifest` |
+| `og-image.jpg` | 1200 × 630 share image for Facebook / WhatsApp link previews |
+
+**Rules**
+- Never place the **colour** mark on navy: its dark-blue lower half disappears. Use the white version.
+- Minimum size: horizontal logo 120 px wide on screen; mark alone 24 px.
+- Clear space around the logo: at least the width of the "1" on every side.
+- Don't stretch, recolour, add shadows, or put the logo on busy photos without the navy overlay.
+- Logo text colour: `#4B4C4F` (from the artwork).
+
+---
+
+## 8. Icons
 
 - Line icons only: 24 × 24 viewBox, 1.5 px stroke (1.25 px at 40 px size), round caps and joins, `stroke="currentColor"`, no fill.
-- Source: hand-drawn in this style or from a matching open set (e.g. Lucide, ISC licence). Never mix sets.
-- Stored as individual SVGs in `assets/media/icons/` (M2), named `lowercase-with-dashes.svg`.
+- Source: [Lucide](https://lucide.dev) v1.89.0 (ISC). Brand logos from Simple Icons (CC0). Never mix in other sets.
+- Stored as individual SVGs in `assets/media/icons/` and combined in `sprite.svg`. Use: `<svg class="icon"><use href="assets/media/icons/sprite.svg#phone"></use></svg>`. Brand glyphs add `.icon--brand`. Full list in `assets/media/icons/README.md`.
 - The WhatsApp logo is the only filled / brand icon allowed.
 - Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` + `aria-label`.
 
 ---
 
-## 8. Photography
+## 9. Photography
 
 - Wide shots of finished spaces, consistent warm-neutral grading, no clutter or debris.
 - Cards: 4:3. Hero: 16:9 desktop, cropped to ~4:5 on mobile via `object-fit: cover`.
@@ -163,12 +188,12 @@ Rectangular chips, 40 px high. Active = navy fill, uses `aria-pressed="true"`.
 
 ---
 
-## 9. File map
+## 10. File map
 
 | File | Contains |
 |---|---|
 | `assets/css/tokens.css` | Custom properties only |
 | `assets/css/base.css` | Reset, typography, layout helpers, reveal animation |
 | `assets/css/components.css` | Buttons, cards, features, stats, filter, forms, alerts |
-| `assets/css/pages/*.css` | Page-specific styles (from M5) |
+| `assets/css/pages/*.css` | Page-specific styles |
 | `styleguide.html` | Test page with every component |
