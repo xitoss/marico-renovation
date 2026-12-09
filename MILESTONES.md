@@ -3,7 +3,7 @@
 - [ ] M0 — Repo, hosting & domain setup
 - [x] M1 — Design system
 - [x] M2 — Media & assets
-- [ ] M3 — Data files
+- [x] M3 — Data files
 - [ ] M4 — Layout shell
 - [ ] M5 — Landing page
 - [ ] M6 — About Us page
