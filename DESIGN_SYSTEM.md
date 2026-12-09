@@ -34,7 +34,7 @@
 | `--color-text-on-dark-muted` | `#C9CED6` | Secondary text on navy |
 | `--color-success` | `#1E7A46` | Form success |
 | `--color-error` | `#B42318` | Form errors, required marker |
-| `--color-whatsapp` | `#25D366` | Floating WhatsApp button only |
+| `--color-whatsapp` | `#15803D` | Floating WhatsApp button only (deeper than brand #25D366 so white text passes: 5.0:1) |
 
 ### Contrast (WCAG AA, ≥ 4.5:1 for body text)
 

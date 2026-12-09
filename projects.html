@@ -30,23 +30,16 @@
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages/projects.css">
 
+  <script type="module" src="assets/js/main.js"></script>
   <script type="module" src="assets/js/render-projects.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- TEMPORARY header: replaced by the shared nav in M4 -->
-  <header class="temp-header">
-    <div class="container">
-      <a href="index.html" aria-label="Best 1 Malaysia home">
-        <img src="assets/media/brand/logo-horizontal-mono-white.svg" alt="Best 1 Malaysia" width="200" height="77">
-      </a>
-      <a class="back" href="index.html">← Home</a>
-    </div>
-  </header>
+  <header id="site-header"></header>
 
   <main id="main">
-    <section class="section--dark page-hero">
+    <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Our Projects</span>
         <h1>Work we're proud to put our name on</h1>
@@ -64,12 +57,11 @@
         <noscript><p>Please enable JavaScript to see our projects.</p></noscript>
       </div>
     </section>
+
+    <section data-cta-band data-title="Have a project like these in mind?"></section>
   </main>
 
-  <!-- TEMPORARY footer: replaced by the shared footer in M4 -->
-  <footer class="temp-footer">
-    <div class="container">© Best 1 Malaysia</div>
-  </footer>
+  <footer id="site-footer"></footer>
 
   <!-- Project detail view, filled in by render-projects.js -->
   <dialog class="project-dialog" id="project-dialog">

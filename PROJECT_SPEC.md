@@ -52,7 +52,8 @@
 ├── services.html
 ├── projects.html              # "Our Projects" portfolio (most important page for big clients)
 ├── contact.html
-├── 404.html                   # Custom "page not found"
+├── 404.html                   # Custom "page not found" (root-relative paths: served for any missing URL)
+├── template.html              # Starting point for every new page (noindex)
 ├── CNAME                      # Custom domain for GitHub Pages (best1malaysia.com)
 ├── favicon.ico                # Copy of the favicon at the root (browsers request /favicon.ico)
 ├── MILESTONES.md              # Milestone checklist
@@ -68,7 +69,8 @@
 │   │   ├── components.css     # Buttons, cards, nav, footer, forms
 │   │   └── pages/             # Page-specific styles (home.css, services.css …)
 │   ├── js/
-│   │   ├── main.js            # Nav, footer, shared behaviour
+│   │   ├── main.js            # Header, mobile menu, CTA band, footer, WhatsApp button, scroll reveal
+│   │   ├── utils.js           # Shared helpers: root-relative URLs, icons, WhatsApp/tel/mail links
 │   │   ├── render-services.js # Builds services page from data
 │   │   ├── render-projects.js # Builds "Our Projects" page from data/project_data.js
 │   │   └── contact-form.js
@@ -255,6 +257,8 @@ Big clients judge us on past work before anything else. This page is essential.
 - Short privacy notice (PDPA 2010): what we collect and why, and that we never sell data.
 
 ### 5.6 Shared components
+
+Built by `assets/js/main.js` from `company_data.js` and `services.js`. A page only needs the placeholders `<header id="site-header">`, `<footer id="site-footer">` and optionally `<section data-cta-band>` (see `template.html`). Add `data-header="solid"` to `<body>` on pages without a dark hero.
 
 - **Nav:** logo left, links right (Home · About · Services · Projects · Contact) + `Request a Proposal` button. Turns solid on scroll. Hamburger menu on mobile (no sidebar needed).
 - **Footer:** logo, short company line, quick links, services pillars, contact details, social icons, `© <year> <legalName> (<regNo>)`.

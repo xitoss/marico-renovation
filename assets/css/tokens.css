@@ -23,7 +23,7 @@
 
   --color-success:       #1E7A46;
   --color-error:         #B42318;
-  --color-whatsapp:      #25D366;  /* floating WhatsApp button only */
+  --color-whatsapp:      #15803D;  /* floating WhatsApp button only (white on it = 5.0:1) */
 
   --overlay-hero: linear-gradient(180deg, rgba(15, 27, 45, 0.35) 0%, rgba(15, 27, 45, 0.75) 100%);
 

@@ -4,7 +4,7 @@
 - [x] M1 — Design system
 - [x] M2 — Media & assets
 - [x] M3 — Data files
-- [ ] M4 — Layout shell
+- [x] M4 — Layout shell
 - [ ] M5 — Landing page
 - [ ] M6 — About Us page
 - [ ] M7 — Services page
