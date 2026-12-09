@@ -12,7 +12,7 @@
 
 import { company, site } from "../../data/company_data.js";
 import { pillars } from "../../data/services.js";
-import { el, icon, url, has, whatsappLink, telLink, mailLink, addressLines } from "./utils.js";
+import { el, icon, url, has, whatsappLink, telLink, mailLink, addressLines, initReveal } from "./utils.js";
 
 const LOGO_WHITE = "assets/media/brand/logo-horizontal-mono-white.svg";
 
@@ -171,22 +171,6 @@ function renderWhatsAppFloat() {
       el("span", { class: "wa-float__label", "aria-hidden": "true", text: "WhatsApp us" })));
 }
 
-/* ==========================================================================
-   Scroll reveal: elements with class="reveal" fade up once visible
-   ========================================================================== */
-function initReveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!items.length) return;
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    items.forEach((n) => n.classList.add("is-visible"));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -10% 0px" });
-  items.forEach((n) => io.observe(n));
-}
-
 /* ---- Start -------------------------------------------------------------- */
 const header = document.getElementById("site-header");
 const footer = document.getElementById("site-footer");
@@ -194,4 +178,4 @@ if (header) renderHeader(header);
 document.querySelectorAll("[data-cta-band]").forEach(renderCtaBand);
 if (footer) renderFooter(footer);
 renderWhatsAppFloat();
-initReveal();
+initReveal(document);

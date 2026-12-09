@@ -3,67 +3,258 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Best 1 Malaysia — Building &amp; Renovation Contractor | Coming Soon</title>
-  <meta name="description" content="Best 1 Malaysia is a building and renovation contractor in Malaysia delivering commercial fit-outs, construction and whole-building renovation. Our new website is coming soon.">
+  <title>Best 1 Malaysia | Building &amp; Renovation Contractor in Kuala Lumpur</title>
+  <meta name="description" content="Commercial fit-outs, construction and whole-building renovation in Kuala Lumpur and Selangor, delivered by one accountable team from site visit to handover. Request a proposal.">
+  <!-- Remove noindex at launch (M10) -->
   <meta name="robots" content="noindex">
+
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/media/brand/favicon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/media/brand/favicon/apple-touch-icon.png">
   <link rel="manifest" href="assets/media/brand/favicon/site.webmanifest">
   <meta name="theme-color" content="#0F1B2D">
-  <style>
-    :root {
-      --color-dark: #0F1B2D;
-      --color-accent: #B08D57;
-      --color-bg: #F7F5F1;
-      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      padding: 32px 24px;
-      background: var(--color-dark);
-      color: var(--color-bg);
-      font-family: var(--font-body);
-      text-align: center;
-    }
-    main { max-width: 640px; }
-    .logo { width: min(320px, 80vw); height: auto; margin: 0 auto 40px; display: block; }
-    .eyebrow {
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--color-accent);
-      margin-bottom: 24px;
-    }
-    h1 {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      line-height: 1.1;
-      margin-bottom: 24px;
-    }
-    .rule {
-      width: 48px;
-      height: 1px;
-      background: var(--color-accent);
-      margin: 0 auto 24px;
-      border: 0;
-    }
-    p { font-size: 1rem; line-height: 1.7; color: #C9CED6; }
-  </style>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Best 1 Malaysia">
+  <meta property="og:title" content="Best 1 Malaysia | Building &amp; Renovation Contractor">
+  <meta property="og:description" content="Commercial fit-outs, construction and whole-building renovation, delivered by one accountable team from site visit to handover.">
+  <meta property="og:url" content="https://best1malaysia.com/">
+  <meta property="og:image" content="https://best1malaysia.com/assets/media/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/home.js"></script>
 </head>
 <body>
-  <main>
-    <img class="logo" src="assets/media/brand/logo-horizontal-mono-white.svg" alt="" width="320" height="125">
-    <p class="eyebrow">Building &amp; Renovation Contractor</p>
-    <h1>Best 1 Malaysia</h1>
-    <hr class="rule">
-    <p>Our new website is under construction. Commercial fit-outs, construction and whole-building renovation across Malaysia.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+
+    <!-- 1. HERO — photo comes from company_data.js → home.heroImage -->
+    <section class="hero hero--no-photo" id="hero" aria-labelledby="hero-title">
+      <img class="hero__mark" src="assets/media/brand/logo-mark-white.svg" alt="" width="640" height="604">
+      <div class="container">
+        <div class="hero__content">
+          <span class="eyebrow">Building &amp; Renovation Contractor · Kuala Lumpur</span>
+          <h1 class="display" id="hero-title">Building &amp; Renovation for Projects That Matter</h1>
+          <p class="lead">Commercial fit-outs, construction and whole-building renovation, delivered by one accountable team from the first site visit to handover.</p>
+          <div class="btn-group on-dark">
+            <a class="btn btn--primary" href="contact.html">Request a Proposal</a>
+            <a class="btn btn--secondary" href="projects.html">View Our Projects</a>
+          </div>
+        </div>
+
+        <!-- Animated drawing (shown until a hero photo is set). Generated artwork, edit with care. -->
+        <figure class="hero-illustration">
+          <svg class="hero-illustration__svg" viewBox="0 0 600 470" role="img" aria-label="Animated drawing: a building is planned, built and finished, with a tower crane placing panels">
+          <g class="hx-plan">
+          <line class="hx-draw hx-ground" x1="40" y1="430" x2="580" y2="430" pathLength="1" style="--d:0.00s"/>
+          <line class="hx-draw hx-dim" x1="150" y1="120" x2="470" y2="120" pathLength="1" style="--d:0.30s"/>
+          <line class="hx-draw hx-dim" x1="150" y1="112" x2="150" y2="128" pathLength="1" style="--d:0.40s"/>
+          <line class="hx-draw hx-dim" x1="470" y1="112" x2="470" y2="128" pathLength="1" style="--d:0.40s"/>
+          <line class="hx-draw hx-dim" x1="112" y1="158" x2="112" y2="430" pathLength="1" style="--d:0.50s"/>
+          <line class="hx-draw hx-dim" x1="104" y1="158" x2="120" y2="158" pathLength="1" style="--d:0.60s"/>
+          <line class="hx-draw hx-dim" x1="104" y1="430" x2="120" y2="430" pathLength="1" style="--d:0.60s"/>
+          <text class="hx-label hx-fade" x="310.0" y="108" style="--d:0.9s">24.0 m</text>
+          <text class="hx-label hx-fade" x="96" y="294.0" transform="rotate(-90 96 294.0)" style="--d:1.0s">16.5 m</text>
+          <line class="hx-draw hx-dim" x1="150" y1="430" x2="150" y2="440" pathLength="1" style="--d:0.70s"/>
+          <line class="hx-draw hx-dim" x1="230" y1="430" x2="230" y2="440" pathLength="1" style="--d:0.75s"/>
+          <line class="hx-draw hx-dim" x1="310" y1="430" x2="310" y2="440" pathLength="1" style="--d:0.80s"/>
+          <line class="hx-draw hx-dim" x1="390" y1="430" x2="390" y2="440" pathLength="1" style="--d:0.85s"/>
+          <line class="hx-draw hx-dim" x1="470" y1="430" x2="470" y2="440" pathLength="1" style="--d:0.90s"/>
+          </g>
+          <g class="hx-build">
+          <line class="hx-draw hx-struct" x1="150" y1="430" x2="150" y2="158" pathLength="1" style="--d:1.40s"/>
+          <line class="hx-draw hx-struct" x1="230" y1="430" x2="230" y2="158" pathLength="1" style="--d:1.52s"/>
+          <line class="hx-draw hx-struct" x1="310" y1="430" x2="310" y2="158" pathLength="1" style="--d:1.64s"/>
+          <line class="hx-draw hx-struct" x1="390" y1="430" x2="390" y2="158" pathLength="1" style="--d:1.76s"/>
+          <line class="hx-draw hx-struct" x1="470" y1="430" x2="470" y2="158" pathLength="1" style="--d:1.88s"/>
+          <line class="hx-draw hx-struct hx-slab" x1="142" y1="362" x2="478" y2="362" pathLength="1" style="--d:1.90s"/>
+          <line class="hx-draw hx-struct hx-slab" x1="142" y1="294" x2="478" y2="294" pathLength="1" style="--d:2.12s"/>
+          <line class="hx-draw hx-struct hx-slab" x1="142" y1="226" x2="478" y2="226" pathLength="1" style="--d:2.34s"/>
+          <line class="hx-draw hx-struct hx-slab" x1="142" y1="158" x2="478" y2="158" pathLength="1" style="--d:2.56s"/>
+          <line class="hx-draw hx-crane" x1="522" y1="430" x2="522" y2="62" pathLength="1" style="--d:2.20s"/>
+          <line class="hx-draw hx-crane" x1="538" y1="430" x2="538" y2="62" pathLength="1" style="--d:2.20s"/>
+          <path class="hx-draw hx-crane hx-thin" d="M522 430 L538 404 L522 378 L538 352 L522 326 L538 300 L522 274 L538 248 L522 222 L538 196 L522 170 L538 144 L522 118 L538 92" pathLength="1" style="--d:2.40s"/>
+          <line class="hx-draw hx-crane" x1="210" y1="62" x2="580" y2="62" pathLength="1" style="--d:2.70s"/>
+          <line class="hx-draw hx-crane hx-thin" x1="210" y1="72" x2="522" y2="72" pathLength="1" style="--d:2.80s"/>
+          <path class="hx-draw hx-crane hx-thin" d="M530 28 L210 62" pathLength="1" style="--d:2.90s"/>
+          <path class="hx-draw hx-crane hx-thin" d="M530 28 L580 62" pathLength="1" style="--d:2.90s"/>
+          <line class="hx-draw hx-crane" x1="530" y1="28" x2="530" y2="62" pathLength="1" style="--d:2.80s"/>
+          <rect class="hx-fill-crane hx-fade" x="556" y="64" width="22" height="16" style="--d:3.0s"/>
+          </g>
+          <g class="hx-hook hx-fade" style="--d:3.1s"><rect class="hx-fill-crane" x="342" y="64" width="16" height="6"/><line class="hx-cable" x1="350" y1="70" x2="350" y2="134"/><g class="hx-load"><path class="hx-crane hx-thin" d="M350 134 L324 150 M350 134 L376 150" fill="none"/><rect class="hx-panel-load" x="320" y="150" width="60" height="12"/></g></g>
+          <g class="hx-finish">
+          <rect class="hx-panel hx-fade" x="156" y="368" width="68" height="56" style="--d:3.60s"/>
+          <line class="hx-mullion hx-fade" x1="190.0" y1="368" x2="190.0" y2="424" style="--d:3.60s"/>
+          <rect class="hx-glow" x="160" y="372" width="26.0" height="48" style="--d:5.60s"/>
+          <rect class="hx-glow" x="194.0" y="372" width="26.0" height="48" style="--d:5.85s"/>
+          <rect class="hx-panel hx-fade" x="236" y="368" width="68" height="56" style="--d:3.68s"/>
+          <line class="hx-mullion hx-fade" x1="270.0" y1="368" x2="270.0" y2="424" style="--d:3.68s"/>
+          <rect class="hx-panel hx-fade" x="316" y="368" width="68" height="56" style="--d:3.76s"/>
+          <line class="hx-mullion hx-fade" x1="350.0" y1="368" x2="350.0" y2="424" style="--d:3.76s"/>
+          <rect class="hx-glow" x="320" y="372" width="26.0" height="48" style="--d:6.14s"/>
+          <rect class="hx-glow" x="354.0" y="372" width="26.0" height="48" style="--d:6.39s"/>
+          <rect class="hx-panel hx-fade" x="396" y="368" width="68" height="56" style="--d:3.84s"/>
+          <line class="hx-mullion hx-fade" x1="430.0" y1="368" x2="430.0" y2="424" style="--d:3.84s"/>
+          <rect class="hx-glow" x="400" y="372" width="26.0" height="48" style="--d:6.41s"/>
+          <rect class="hx-panel hx-fade" x="156" y="300" width="68" height="56" style="--d:4.05s"/>
+          <line class="hx-mullion hx-fade" x1="190.0" y1="300" x2="190.0" y2="356" style="--d:4.05s"/>
+          <rect class="hx-glow" x="160" y="304" width="26.0" height="48" style="--d:6.23s"/>
+          <rect class="hx-panel hx-fade" x="236" y="300" width="68" height="56" style="--d:4.13s"/>
+          <line class="hx-mullion hx-fade" x1="270.0" y1="300" x2="270.0" y2="356" style="--d:4.13s"/>
+          <rect class="hx-glow" x="240" y="304" width="26.0" height="48" style="--d:6.50s"/>
+          <rect class="hx-glow" x="274.0" y="304" width="26.0" height="48" style="--d:6.75s"/>
+          <rect class="hx-panel hx-fade" x="316" y="300" width="68" height="56" style="--d:4.21s"/>
+          <line class="hx-mullion hx-fade" x1="350.0" y1="300" x2="350.0" y2="356" style="--d:4.21s"/>
+          <rect class="hx-glow" x="320" y="304" width="26.0" height="48" style="--d:6.77s"/>
+          <rect class="hx-panel hx-fade" x="396" y="300" width="68" height="56" style="--d:4.29s"/>
+          <line class="hx-mullion hx-fade" x1="430.0" y1="300" x2="430.0" y2="356" style="--d:4.29s"/>
+          <rect class="hx-glow" x="400" y="304" width="26.0" height="48" style="--d:5.60s"/>
+          <rect class="hx-glow" x="434.0" y="304" width="26.0" height="48" style="--d:5.85s"/>
+          <rect class="hx-panel hx-fade" x="156" y="232" width="68" height="56" style="--d:4.50s"/>
+          <line class="hx-mullion hx-fade" x1="190.0" y1="232" x2="190.0" y2="288" style="--d:4.50s"/>
+          <rect class="hx-glow" x="160" y="236" width="26.0" height="48" style="--d:6.86s"/>
+          <rect class="hx-glow" x="194.0" y="236" width="26.0" height="48" style="--d:7.11s"/>
+          <rect class="hx-panel hx-fade" x="236" y="232" width="68" height="56" style="--d:4.58s"/>
+          <line class="hx-mullion hx-fade" x1="270.0" y1="232" x2="270.0" y2="288" style="--d:4.58s"/>
+          <rect class="hx-glow" x="240" y="236" width="26.0" height="48" style="--d:5.69s"/>
+          <rect class="hx-panel hx-fade" x="316" y="232" width="68" height="56" style="--d:4.66s"/>
+          <line class="hx-mullion hx-fade" x1="350.0" y1="232" x2="350.0" y2="288" style="--d:4.66s"/>
+          <rect class="hx-glow" x="320" y="236" width="26.0" height="48" style="--d:5.96s"/>
+          <rect class="hx-glow" x="354.0" y="236" width="26.0" height="48" style="--d:6.21s"/>
+          <rect class="hx-panel hx-fade" x="396" y="232" width="68" height="56" style="--d:4.74s"/>
+          <line class="hx-mullion hx-fade" x1="430.0" y1="232" x2="430.0" y2="288" style="--d:4.74s"/>
+          <rect class="hx-glow" x="400" y="236" width="26.0" height="48" style="--d:6.23s"/>
+          <rect class="hx-panel hx-fade" x="156" y="164" width="68" height="56" style="--d:4.95s"/>
+          <line class="hx-mullion hx-fade" x1="190.0" y1="164" x2="190.0" y2="220" style="--d:4.95s"/>
+          <rect class="hx-glow" x="160" y="168" width="26.0" height="48" style="--d:6.05s"/>
+          <rect class="hx-panel hx-fade" x="236" y="164" width="68" height="56" style="--d:5.03s"/>
+          <line class="hx-mullion hx-fade" x1="270.0" y1="164" x2="270.0" y2="220" style="--d:5.03s"/>
+          <rect class="hx-glow" x="240" y="168" width="26.0" height="48" style="--d:6.32s"/>
+          <rect class="hx-glow" x="274.0" y="168" width="26.0" height="48" style="--d:6.57s"/>
+          <rect class="hx-panel hx-fade" x="316" y="164" width="68" height="56" style="--d:5.11s"/>
+          <line class="hx-mullion hx-fade" x1="350.0" y1="164" x2="350.0" y2="220" style="--d:5.11s"/>
+          <rect class="hx-glow" x="320" y="168" width="26.0" height="48" style="--d:6.59s"/>
+          <rect class="hx-panel hx-fade" x="396" y="164" width="68" height="56" style="--d:5.19s"/>
+          <line class="hx-mullion hx-fade" x1="430.0" y1="164" x2="430.0" y2="220" style="--d:5.19s"/>
+          <rect class="hx-glow" x="400" y="168" width="26.0" height="48" style="--d:6.86s"/>
+          <rect class="hx-glow" x="434.0" y="168" width="26.0" height="48" style="--d:7.11s"/>
+          <rect class="hx-door hx-fade" x="258" y="384" width="44" height="46" style="--d:5.2s"/>
+          <line class="hx-draw hx-gold" x1="246" y1="378" x2="314" y2="378" pathLength="1" style="--d:5.30s"/>
+          <g class="hx-fade" style="--d:5.8s"><line class="hx-gold-line" x1="70" y1="430" x2="70" y2="404"/><circle class="hx-tree" cx="70" cy="392" r="16"/></g>
+          <g class="hx-fade" style="--d:5.8s"><line class="hx-gold-line" x1="576" y1="430" x2="576" y2="404"/><circle class="hx-tree" cx="576" cy="392" r="16"/></g>
+          </g>
+          </svg>
+          <ol class="hero-stages" role="list" aria-hidden="true">
+            <li style="--d:0.2s"><span>01</span>Plan</li>
+            <li style="--d:1.6s"><span>02</span>Build</li>
+            <li style="--d:4.2s"><span>03</span>Handover</li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. TRUST BAR — SSM, CIDB, years, credentials, client logos -->
+    <section class="trust" id="trust" aria-label="Credentials">
+      <div class="container">
+        <ul class="trust__list" id="trust-list" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- 3. KEY NUMBERS — company.stats (null values hidden) -->
+    <section class="section" id="numbers" aria-label="Key numbers">
+      <div class="container">
+        <div class="stats" id="stats-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. WHAT WE DO — featured pillars from services.js -->
+    <section class="section section--white" id="what-we-do" aria-labelledby="what-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What we do</span>
+          <h2 id="what-title">One team for the whole project</h2>
+          <p class="lead">From space planning and structural works to the last coat of paint, every trade is managed under one contract.</p>
+        </div>
+        <ul class="pillars" id="pillar-list" role="list"></ul>
+        <div class="more-services reveal">
+          <p id="more-services-text"></p>
+          <a class="link-arrow" href="services.html">View all services
+            <svg class="icon" aria-hidden="true"><use href="assets/media/icons/sprite.svg#arrow-right"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS — project_data.js where featured: true -->
+    <section class="section" id="featured-projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="eyebrow">Selected work</span>
+            <h2 id="projects-title">Featured projects</h2>
+            <p class="lead">A look at recent work across commercial, construction and residential sectors.</p>
+          </div>
+          <a class="link-arrow" href="projects.html">View all projects
+            <svg class="icon" aria-hidden="true"><use href="assets/media/icons/sprite.svg#arrow-right"></use></svg>
+          </a>
+        </div>
+        <ul class="grid featured-grid" id="featured-list" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- 6. HOW WE WORK — company_data.js → process -->
+    <section class="section section--dark" id="how-we-work" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How we work</span>
+          <h2 id="process-title">A clear process from enquiry to handover</h2>
+          <p class="lead">You always know what happens next, who is responsible and what it costs.</p>
+        </div>
+        <ol class="process" id="process-list" role="list"></ol>
+      </div>
+    </section>
+
+    <!-- 7. WHY CHOOSE US — company_data.js → whyChooseUs -->
+    <section class="section" id="why-us" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why choose us</span>
+          <h2 id="why-title">What you can count on</h2>
+        </div>
+        <div class="grid grid--4 why-grid" id="why-list"></div>
+      </div>
+    </section>
+
+    <!-- 8. TESTIMONIALS — company_data.js → testimonials (published only) -->
+    <section class="section section--white" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Client feedback</span>
+          <h2 id="testimonials-title">What our clients say</h2>
+        </div>
+        <div class="testimonials" id="testimonial-list"></div>
+      </div>
+    </section>
+
+    <!-- 9. CLOSING CALL TO ACTION -->
+    <section data-cta-band data-title="Planning a project? Let's talk." data-text="Tell us about your project and we'll arrange a site visit and a written, itemised proposal."></section>
   </main>
+
+  <footer id="site-footer"></footer>
 </body>
 </html>

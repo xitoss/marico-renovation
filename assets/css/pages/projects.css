@@ -9,29 +9,8 @@
 }
 .projects-count { font-size: var(--fs-small); color: var(--color-text-muted); }
 
-/* ---- Project card ------------------------------------------------------- */
 /* auto-fill (not auto-fit) so 1–2 projects keep normal card width */
 #projects-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-.project-card .card__body { gap: var(--space-3); }
-.project-card .tag { align-self: flex-start; }
-.project-card h3 { font-size: var(--fs-h3); }
-.project-card p.desc { color: var(--color-text-muted); font-size: var(--fs-small); }
-.project-card .link-arrow { margin-top: auto; padding-top: var(--space-2); }
-
-/* Placeholder used when a project has no photo yet */
-.media-placeholder {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3);
-  background:
-    linear-gradient(135deg, rgba(176, 141, 87, 0.14), transparent 60%),
-    var(--color-dark);
-  color: var(--color-text-on-dark-muted);
-}
-.card__media .media-placeholder img, .media-placeholder img { width: 22%; max-width: 120px; height: auto; object-fit: contain; opacity: 0.22; transform: none; }
-.media-placeholder span {
-  font-size: var(--fs-eyebrow); font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-accent);
-}
 
 /* ---- Empty state -------------------------------------------------------- */
 .projects-empty { padding: var(--space-8) var(--space-4); text-align: center; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-md); }

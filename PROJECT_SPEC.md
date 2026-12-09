@@ -48,6 +48,7 @@
 ```
 /
 ├── index.html                 # Landing page
+├── coming-soon.html           # The old holding page (kept for reference / reuse)
 ├── about.html
 ├── services.html
 ├── projects.html              # "Our Projects" portfolio (most important page for big clients)
@@ -71,6 +72,8 @@
 │   ├── js/
 │   │   ├── main.js            # Header, mobile menu, CTA band, footer, WhatsApp button, scroll reveal
 │   │   ├── utils.js           # Shared helpers: root-relative URLs, icons, WhatsApp/tel/mail links
+│   │   ├── home.js            # Fills the landing page sections from data
+│   │   ├── project-card.js    # Project card + photo placeholder (landing + projects)
 │   │   ├── render-services.js # Builds services page from data
 │   │   ├── render-projects.js # Builds "Our Projects" page from data/project_data.js
 │   │   └── contact-form.js
@@ -100,6 +103,7 @@ Everything about the company, typed once. Values marked `// DEMO` are placeholde
 |---|---|---|
 | `company` | brand & legal name, SSM `regNo`, `cidbGrade`, tagline, description, `yearFounded`, phone (+ `phoneLink`), `whatsapp` (digits) + default `whatsappText`, email, address, `mapEmbedUrl` / `mapLink`, `hours[]`, `serviceAreas[]`, `social{}`, extra `credentials[]`, `stats[]` | Nav, footer, WhatsApp button, trust bar, key numbers, Contact, JSON-LD |
 | `site` | site `url`, `ogImage`, `nav[]`, `primaryCta`, `secondaryCta` | Nav, footer, CTA bands |
+| `home` | `heroImage` + `heroImageAlt` (optional hero photo), `clients[]` (logos, with permission) | Landing hero + trust bar |
 | `about` | `intro[]`, `mission`, `vision`, history `milestones[]`, `sectors[]`, `inHouseTrades[]`, `team[]` | About page |
 | `process` | 6 steps (title, text, icon) | Landing "How we work" |
 | `whyChooseUs` | 4 points (title, text, icon) | Landing + About |

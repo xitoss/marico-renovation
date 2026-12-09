@@ -76,3 +76,23 @@ export function addressLines(a = company.address || {}) {
     [a.state, a.country].filter(has).join(", "),
   ].filter(has);
 }
+
+/* ---- Scroll reveal -------------------------------------------------------
+   Elements with class="reveal" fade up once they scroll into view.
+   Call again after rendering new content: already-handled elements are skipped. */
+let revealObserver = null;
+export function initReveal(root = document) {
+  const items = [...root.querySelectorAll(".reveal:not([data-reveal])")];
+  if (!items.length) return;
+  items.forEach((n) => n.setAttribute("data-reveal", ""));
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    items.forEach((n) => n.classList.add("is-visible"));
+    return;
+  }
+  revealObserver ??= new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-visible"); revealObserver.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  items.forEach((n) => revealObserver.observe(n));
+}

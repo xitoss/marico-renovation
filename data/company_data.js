@@ -110,6 +110,21 @@ export const site = {
 };
 
 /* --------------------------------------------------------------------------
+   6b. HOME PAGE — hero photo and client logos
+   -------------------------------------------------------------------------- */
+export const home = {
+  // Full-width hero photo of your best finished project (landscape, ~1920 px
+  // wide, WebP, under 300 KB). "" = elegant navy background instead.
+  heroImage:    "",                  // e.g. "assets/media/projects/<id>/cover.webp"
+  heroImageAlt: "",                  // describe the photo, e.g. "Completed open-plan office in KL"
+
+  // Client / partner logos for the trust bar. ONLY with the client's permission.
+  // Each: { name: "Company name", logo: "assets/media/clients/<name>.svg" }
+  // Empty list = no logo row.
+  clients: [],
+};
+
+/* --------------------------------------------------------------------------
    7. ABOUT US
    -------------------------------------------------------------------------- */
 export const about = {

@@ -4,48 +4,8 @@
    ========================================================================== */
 
 import { projects, projectCategories } from "../../data/project_data.js";
-
-const ICONS = "assets/media/icons/sprite.svg";
-const PLACEHOLDER_MARK = "assets/media/brand/logo-mark-white.svg";
-
-/* ---- Small DOM helpers ---------------------------------------------------
-   Text is always set with textContent, so nothing in the data file can
-   break the page or inject HTML. */
-function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs)) {
-    if (value === undefined || value === null || value === false) continue;
-    if (key === "class") node.className = value;
-    else if (key === "text") node.textContent = value;
-    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
-    else node.setAttribute(key, value === true ? "" : value);
-  }
-  for (const child of children.flat()) {
-    if (child === null || child === undefined || child === false) continue;
-    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
-  }
-  return node;
-}
-
-function icon(name, cls = "icon") {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("class", cls);
-  svg.setAttribute("aria-hidden", "true");
-  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-  use.setAttribute("href", `${ICONS}#${name}`);
-  svg.append(use);
-  return svg;
-}
-
-const has = (v) => (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && String(v).trim() !== "");
-const asList = (v) => (Array.isArray(v) ? v : has(v) ? [v] : []);
-
-function placeholder(label) {
-  return el("div", { class: "media-placeholder" },
-    el("img", { src: PLACEHOLDER_MARK, alt: "", width: 120, height: 113 }),
-    el("span", { text: label ? `${label} project` : "Photos coming soon" }),
-  );
-}
+import { el, icon, has, asList } from "./utils.js";
+import { placeholder, projectCard as card } from "./project-card.js";
 
 /* ---- Data --------------------------------------------------------------- */
 const visible = projects.filter((p) => p && p.published !== false && has(p.id) && has(p.name));
@@ -56,30 +16,9 @@ const grid = document.getElementById("projects-grid");
 const filterBar = document.getElementById("projects-filter");
 const countEl = document.getElementById("projects-count");
 
-function card(p) {
-  const meta = [p.location, p.year, p.size].filter(has).join(" · ");
-  const media = el("div", { class: "card__media" },
-    has(p.image)
-      ? el("img", { src: p.image, alt: p.name, loading: "lazy", decoding: "async", width: 800, height: 600 })
-      : placeholder(p.category));
-
-  return el("li", {},
-    el("a", { class: "card project-card", href: `#${p.id}`, "data-category": p.category },
-      media,
-      el("div", { class: "card__body" },
-        has(p.category) && el("span", { class: "tag", text: p.category }),
-        el("h3", { text: p.name }),
-        meta && el("p", { class: "card__meta", text: meta }),
-        has(p.short_desc) && el("p", { class: "desc", text: p.short_desc }),
-        el("span", { class: "link-arrow" }, "View project", icon("arrow-right")),
-      ),
-    ),
-  );
-}
-
 function renderGrid(category = "All") {
   const list = category === "All" ? visible : visible.filter((p) => p.category === category);
-  grid.replaceChildren(...list.map(card));
+  grid.replaceChildren(...list.map((p) => card(p)));
   countEl.textContent = `${list.length} ${list.length === 1 ? "project" : "projects"}`;
 }
 
