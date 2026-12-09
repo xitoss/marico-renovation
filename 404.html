@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- GitHub Pages serves this page for ANY missing URL, at any folder depth
+       (e.g. /old/page). So every path here starts with "/" (site root). -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found | Best 1 Malaysia</title>
+  <meta name="description" content="The page you are looking for could not be found.">
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/media/brand/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/media/brand/favicon/apple-touch-icon.png">
+  <meta name="theme-color" content="#0F1B2D">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <style>
+    .not-found { min-height: 100vh; display: flex; align-items: center; }
+    .not-found__code {
+      font-family: var(--font-display); font-size: clamp(6rem, 18vw, 11rem); line-height: 1;
+      color: var(--color-accent); font-variant-numeric: lining-nums;
+    }
+    .not-found h1 { margin-top: var(--space-3); max-width: none; }
+    .not-found .btn-group { margin-top: var(--space-6); }
+    .not-found__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-6); }
+    .not-found__links a { color: var(--color-text-on-dark-muted); font-size: var(--fs-small); }
+    .not-found__links a:hover { color: var(--color-text-on-dark); }
+  </style>
+
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero not-found">
+      <div class="container">
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <h1>This page could not be found</h1>
+        <p class="lead">The link may be old or mistyped. Let's get you back on track.</p>
+        <div class="btn-group on-dark">
+          <a class="btn btn--primary" href="/index.html">Back to Home</a>
+          <a class="btn btn--secondary" href="/projects.html">View Our Projects</a>
+        </div>
+        <nav class="not-found__links" aria-label="Popular pages">
+          <a href="/about.html">About Us</a>
+          <a href="/services.html">Services</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

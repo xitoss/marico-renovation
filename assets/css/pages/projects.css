@@ -2,19 +2,6 @@
    Our Projects page (projects.html)
    ========================================================================== */
 
-/* ---- Temporary header/footer (replaced by the shared shell in M4) ------- */
-.temp-header { background: var(--color-dark); }
-.temp-header .container { display: flex; align-items: center; justify-content: space-between; height: var(--nav-height); }
-.temp-header img { height: 44px; width: auto; }
-.temp-header a.back { color: var(--color-text-on-dark-muted); font-size: var(--fs-small); text-decoration: none; }
-.temp-header a.back:hover { color: var(--color-text-on-dark); }
-.temp-footer { padding-block: var(--space-5); background: var(--color-dark); color: var(--color-text-on-dark-muted); font-size: var(--fs-small); }
-
-/* ---- Page hero ---------------------------------------------------------- */
-.page-hero { padding-block: clamp(64px, 9vw, 120px) clamp(48px, 6vw, 80px); }
-.page-hero h1 { color: var(--color-text-on-dark); margin-top: var(--space-3); max-width: 16ch; }
-.page-hero .lead { margin-top: var(--space-4); }
-
 /* ---- Toolbar: filter + count ------------------------------------------- */
 .projects-toolbar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
