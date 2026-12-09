@@ -39,7 +39,7 @@
 | Analytics | Google Analytics 4 + Meta Pixel (needed to measure the Facebook ads) |
 | Maps | Google Maps embed (iframe) on the Contact page |
 
-> ⚠️ **Public repo = everything is visible.** Never commit passwords, API secret keys or private documents. Company phone, email, address and registration number are public information, so they are fine in `key_data.js`.
+> ⚠️ **Public repo = everything is visible.** Never commit passwords, API secret keys or private documents. Company phone, email, address and registration number are public information, so they are fine in `company_data.js`.
 
 ---
 
@@ -79,7 +79,7 @@
 │       └── icons/             # Lucide line icons + brands/, combined in sprite.svg
 │
 └── data/
-    ├── key_data.js            # Company information
+    ├── company_data.js        # Company info, nav, about, process, testimonials, form options
     ├── services.js            # Service pillars, categories, services
     └── project_data.js        # Portfolio entries (Our Projects page)
 ```
@@ -90,37 +90,26 @@
 
 ## 3. Data Files
 
-### 3.1 `data/key_data.js`
+### 3.1 `data/company_data.js`
 
-```js
-export const company = {
-  legalName:   "XXXX Sdn. Bhd.",
-  brandName:   "Best 1 Malaysia",
-  tagline:     "Building & Renovation Contractor",
-  regNo:       "SSM: 2026XXXXXXXX (XXXXXXX-X)",
-  cidbGrade:   "G_",                 // leave empty until confirmed
-  yearFounded: 20XX,
-  address: {
-    line1: "", line2: "", city: "", postcode: "", state: "", country: "Malaysia",
-  },
-  mapEmbedUrl: "",                   // Google Maps embed link
-  phone:       "+60 X-XXX XXXX",
-  whatsapp:    "60XXXXXXXXX",        // digits only, for wa.me links
-  email:       "projects@best1malaysia.com",
-  hours:       "Mon–Fri 9:00–18:00, Sat 9:00–13:00",
-  social: { facebook: "", instagram: "", linkedin: "" },
-  stats: {                           // REAL numbers only; hide a stat if unknown
-    projectsCompleted: null,
-    yearsExperience:   null,
-    sqftDelivered:     null,
-    teamSize:          null,
-  },
-};
-```
+Everything about the company, typed once. Values marked `// DEMO` are placeholders to replace before launch; `""` / `null` hides an item on the site.
+
+| Export | Contents | Used by |
+|---|---|---|
+| `company` | brand & legal name, SSM `regNo`, `cidbGrade`, tagline, description, `yearFounded`, phone (+ `phoneLink`), `whatsapp` (digits) + default `whatsappText`, email, address, `mapEmbedUrl` / `mapLink`, `hours[]`, `serviceAreas[]`, `social{}`, extra `credentials[]`, `stats[]` | Nav, footer, WhatsApp button, trust bar, key numbers, Contact, JSON-LD |
+| `site` | site `url`, `ogImage`, `nav[]`, `primaryCta`, `secondaryCta` | Nav, footer, CTA bands |
+| `about` | `intro[]`, `mission`, `vision`, history `milestones[]`, `sectors[]`, `inHouseTrades[]`, `team[]` | About page |
+| `process` | 6 steps (title, text, icon) | Landing "How we work" |
+| `whyChooseUs` | 4 points (title, text, icon) | Landing + About |
+| `testimonials` | quote, name, role, company, optional project id, `published` | Landing |
+| `enquiry` | form endpoint / key, success & error messages, `budgetRanges[]`, `timelines[]`, PDPA `privacyNotice` | Contact form |
+| `analytics` | GA4 measurement ID, Meta Pixel ID | All pages (M10) |
 
 ### 3.2 `data/services.js` — structure
 
-Services are grouped into **pillars → categories → services**. This keeps the page clean and premium, while still covering all 140+ services.
+Services are grouped into **pillars → categories → services**. This keeps the page clean and premium, while still covering every service (6 pillars, 18 categories, 116 services).
+
+Each pillar also has `filterLabel` (filter button text) and `icon`; each category has `icon`. `image` is optional everywhere ("" = branded placeholder). Pillar `id`s are used in links (`services.html#commercial`): don't change them once live.
 
 ```js
 export const pillars = [
@@ -174,7 +163,7 @@ export const projectCategories = ["Commercial", "Construction", "Residential", "
 
 ## 4. Service Structure (for the website)
 
-Grouped by **pillar**, with the largest work first. The 17 categories from the services report sit inside these 6 pillars.
+Grouped by **pillar**, with the largest work first. The 17 categories from the services report sit inside these 6 pillars (renovation is split into commercial fit-out and residential renovation, giving 18).
 
 ### Pillar 1 — Commercial & Corporate ⭐ (featured)
 - **Commercial Fit-Out:** office & commercial renovation · shop lot / retail fit-out · restaurant & F&B fit-out
@@ -244,7 +233,7 @@ Sections, in this order:
 - Rendered from `data/services.js`.
 - **Filter bar by pillar** (All · Commercial · Construction · Residential · M&E · Finishes · Maintenance). Filtering updates the URL hash (e.g. `services.html#commercial`) so pillars can be linked from ads and social posts.
 - Each **category** = a card with one image, title, its list of services, and a **WhatsApp button** that opens `https://wa.me/<whatsapp>?text=<category whatsappText>` (pre-filled, URL-encoded).
-- Use **one image per category** (17 images), not one per service. Real project photos first; licensed stock only where we have none.
+- Use **one image per category** (18 images), not one per service. Real project photos first; licensed stock only where we have none.
 
 ### 5.4 Our Projects (`projects.html`)
 
@@ -261,7 +250,7 @@ Big clients judge us on past work before anything else. This page is essential.
 
 - **Request a Proposal form** with fields: name*, company, phone*, email*, project type (dropdown = pillars), project location, estimated budget range (dropdown), preferred timeline (dropdown), message, file attachment (optional, depends on form service), consent checkbox*.
 - Success and error messages shown on the page without a reload.
-- Contact details from `key_data.js`: phone, WhatsApp, email, office address, business hours.
+- Contact details from `company_data.js`: phone, WhatsApp, email, office address, business hours.
 - Google Maps embed.
 - Short privacy notice (PDPA 2010): what we collect and why, and that we never sell data.
 
@@ -344,7 +333,7 @@ Each milestone has a branch, a deliverable and a **Definition of Done (DoD)**. A
 | **M0** | Repo, hosting & domain setup | Repo with folder structure, `CNAME`, "Coming soon" `index.html` | Coming-soon page loads on the real domain over HTTPS |
 | **M1** | Design system | `DESIGN_SYSTEM.md` + `tokens.css`: colours, typography scale, spacing, buttons, cards, form fields, icon style | A test page shows every component; contrast checked |
 | **M2** | Media & assets | Logo family (SVG + PNG), favicon set, OG share image, icons, `project_data.js` with a demo project + data-driven Our Projects page. Project photos are added later by the owner. | All files in `assets/media/`, named in lowercase-with-dashes, sizes within limits |
-| **M3** | Data files | `key_data.js`, `services.js` filled with real content (projects are added to `project_data.js` over time) | No placeholder text remains except fields marked "pending" |
+| **M3** | Data files | `company_data.js`, `services.js` filled with real content (projects are added to `project_data.js` over time) | No placeholder text remains except fields marked "pending" |
 | **M4** | Layout shell | Nav (desktop + mobile menu), footer, floating WhatsApp button, page template, `404.html` | Works on all 4 test widths; all links and WhatsApp button work |
 | **M5** | Landing page | All 9 sections in 5.1 | DoD of section 7 met for this page |
 | **M6** | About Us page | Sections in 5.2 | Same as above |
