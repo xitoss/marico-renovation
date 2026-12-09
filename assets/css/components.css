@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Components — buttons, cards, form fields, icons, badges, stats.
+   Nav, footer and the floating WhatsApp button are added in M4.
+   ========================================================================== */
+
+/* ---- Buttons ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-button);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* Primary: gold fill, navy text (5.6:1) */
+.btn--primary { background: var(--color-accent); color: var(--color-dark); }
+.btn--primary:hover { background: var(--color-accent-hover); }
+
+/* Secondary: outline. Dark outline on light, light outline on dark */
+.btn--secondary { background: transparent; color: var(--color-dark); border-color: var(--color-dark); }
+.btn--secondary:hover { background: var(--color-dark); color: var(--color-text-on-dark); }
+.on-dark .btn--secondary, .section--dark .btn--secondary { color: var(--color-text-on-dark); border-color: var(--color-text-on-dark); }
+.on-dark .btn--secondary:hover, .section--dark .btn--secondary:hover { background: var(--color-text-on-dark); color: var(--color-dark); }
+
+/* WhatsApp: used inside service cards */
+.btn--whatsapp { background: var(--color-dark); color: var(--color-text-on-dark); }
+.btn--whatsapp:hover { background: var(--color-dark-soft); }
+
+.btn--block { width: 100%; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+
+.btn-group { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Text link with arrow ("View all services →") */
+.link-arrow {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--fs-small); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-button); text-transform: uppercase; text-decoration: none;
+  color: var(--color-accent-strong);
+}
+.link-arrow svg { width: 16px; height: 16px; transition: transform var(--dur-base) var(--ease); }
+.link-arrow:hover svg { transform: translateX(4px); }
+.section--dark .link-arrow { color: var(--color-accent); }
+
+/* ---- Icons -------------------------------------------------------------- */
+/* Line icons: 24×24 viewBox, 1.5px stroke, round caps/joins, currentColor */
+.icon { width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon--lg { width: 40px; height: 40px; stroke-width: 1.25; }
+.icon-accent { color: var(--color-accent-strong); }
+
+/* ---- Cards -------------------------------------------------------------- */
+/* Image card: service pillars, projects */
+.card {
+  display: flex; flex-direction: column;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-base) var(--ease);
+}
+a.card:hover, .card--interactive:hover { box-shadow: var(--shadow-md); }
+.card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-border); }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease); }
+a.card:hover .card__media img, .card--interactive:hover .card__media img { transform: scale(1.04); }
+.card__body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); flex: 1; }
+.card__meta { font-size: var(--fs-small); color: var(--color-text-muted); }
+.card__footer { margin-top: auto; padding-top: var(--space-3); }
+
+/* Overlay card: large pillar cards on landing page, text over image */
+.card--overlay { position: relative; min-height: 420px; color: var(--color-text-on-dark); }
+.card--overlay .card__media { position: absolute; inset: 0; aspect-ratio: auto; }
+.card--overlay .card__media::after { content: ""; position: absolute; inset: 0; background: var(--overlay-hero); }
+.card--overlay .card__body { position: relative; justify-content: flex-end; padding: var(--space-5); }
+.card--overlay h3 { color: var(--color-text-on-dark); font-family: var(--font-display); font-size: var(--fs-h2); font-weight: var(--fw-medium); }
+.card--overlay .card__meta { color: var(--color-text-on-dark-muted); }
+
+/* Feature card: "Why choose us" — icon, title, short proof. No image. */
+.feature { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--color-border-strong); }
+.feature p { color: var(--color-text-muted); }
+.section--dark .feature { border-color: rgba(247, 245, 241, 0.2); }
+.section--dark .feature .icon-accent { color: var(--color-accent); }
+
+/* ---- Stats (key numbers) ------------------------------------------------ */
+.stat { display: flex; flex-direction: column; gap: var(--space-1); }
+.stat__value { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: var(--fs-display); font-weight: var(--fw-medium); line-height: 1; color: var(--color-dark); }
+.stat__label { font-size: var(--fs-small); letter-spacing: var(--ls-button); text-transform: uppercase; color: var(--color-text-muted); }
+.section--dark .stat__value { color: var(--color-accent); }
+.section--dark .stat__label { color: var(--color-text-on-dark-muted); }
+
+/* ---- Badge / tag -------------------------------------------------------- */
+.tag {
+  display: inline-flex; align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
+  font-size: var(--fs-eyebrow); font-weight: var(--fw-medium);
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted);
+}
+
+/* ---- Filter chips (services & projects) -------------------------------- */
+.filter { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.filter__btn {
+  height: 40px; padding-inline: var(--space-3);
+  background: transparent; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
+  font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--color-text);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.filter__btn:hover { border-color: var(--color-dark); }
+.filter__btn[aria-pressed="true"] { background: var(--color-dark); border-color: var(--color-dark); color: var(--color-text-on-dark); }
+
+/* ---- Form fields -------------------------------------------------------- */
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field__label { font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--color-text); }
+.field__label .req { color: var(--color-error); margin-left: 2px; }
+.field__hint { font-size: var(--fs-small); color: var(--color-text-muted); }
+.field__error { font-size: var(--fs-small); color: var(--color-error); }
+
+.input, .select, .textarea {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.textarea { padding-block: var(--space-3); min-height: 140px; resize: vertical; }
+.select {
+  appearance: none;
+  padding-right: var(--space-6);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F1B2D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; background-size: 18px;
+}
+.input::placeholder, .textarea::placeholder { color: var(--color-text-muted); }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--color-text-muted); }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { border-color: var(--color-accent-strong); box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.25); }
+.field--invalid .input, .field--invalid .select, .field--invalid .textarea { border-color: var(--color-error); }
+
+.checkbox { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--fs-small); color: var(--color-text-muted); }
+.checkbox input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--color-dark); flex-shrink: 0; }
+
+.form-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.form-grid .span-all { grid-column: 1 / -1; }
+
+/* Form status messages */
+.alert { padding: var(--space-3) var(--space-4); border-left: 3px solid; border-radius: var(--radius-sm); font-size: var(--fs-small); }
+.alert--success { background: #EEF6F1; border-color: var(--color-success); color: var(--color-success); }
+.alert--error { background: #FBEEEC; border-color: var(--color-error); color: var(--color-error); }
+
+/* ---- Divider ------------------------------------------------------------ */
+.rule { width: 48px; height: 1px; border: 0; background: var(--color-accent); }
