@@ -163,3 +163,6 @@ a.card:hover .card__media img, .card--interactive:hover .card__media img { trans
 
 /* ---- Divider ------------------------------------------------------------ */
 .rule { width: 48px; height: 1px; border: 0; background: var(--color-accent); }
+
+/* Brand icons (WhatsApp, Facebook…) are filled glyphs, not line icons */
+.icon--brand { fill: currentColor; stroke: none; }

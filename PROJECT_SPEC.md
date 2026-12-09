@@ -50,10 +50,12 @@
 ├── index.html                 # Landing page
 ├── about.html
 ├── services.html
-├── projects.html              # Portfolio (NEW — most important page for big clients)
+├── projects.html              # "Our Projects" portfolio (most important page for big clients)
 ├── contact.html
 ├── 404.html                   # Custom "page not found"
-├── CNAME                      # Custom domain for GitHub Pages (one line: www.ourcompany.com.my)
+├── CNAME                      # Custom domain for GitHub Pages (best1malaysia.com)
+├── favicon.ico                # Copy of the favicon at the root (browsers request /favicon.ico)
+├── MILESTONES.md              # Milestone checklist
 ├── robots.txt
 ├── sitemap.xml
 ├── PROJECT_SPEC.md            # This file
@@ -68,18 +70,18 @@
 │   ├── js/
 │   │   ├── main.js            # Nav, footer, shared behaviour
 │   │   ├── render-services.js # Builds services page from data
-│   │   ├── render-projects.js # Builds projects page from data
+│   │   ├── render-projects.js # Builds "Our Projects" page from data/project_data.js
 │   │   └── contact-form.js
 │   └── media/
-│       ├── brand/             # Logo (SVG + PNG), favicon set, OG image
+│       ├── brand/             # Logo family (SVG + PNG + WebP), favicon/ set, og-image.jpg
 │       ├── projects/          # One folder per project: /projects/<project-id>/
 │       ├── services/          # One image per service CATEGORY (not per service)
-│       └── icons/             # SVG icons, one consistent line style
+│       └── icons/             # Lucide line icons + brands/, combined in sprite.svg
 │
 └── data/
     ├── key_data.js            # Company information
     ├── services.js            # Service pillars, categories, services
-    └── projects.js            # Portfolio entries
+    └── project_data.js        # Portfolio entries (Our Projects page)
 ```
 
 **Rule:** company details, services and projects are typed **once**, in `/data`. Pages read from there. Never hard-code the phone number or address in HTML.
@@ -93,7 +95,7 @@
 ```js
 export const company = {
   legalName:   "XXXX Sdn. Bhd.",
-  brandName:   "XXXX",
+  brandName:   "Best 1 Malaysia",
   tagline:     "Building & Renovation Contractor",
   regNo:       "SSM: 2026XXXXXXXX (XXXXXXX-X)",
   cidbGrade:   "G_",                 // leave empty until confirmed
@@ -104,7 +106,7 @@ export const company = {
   mapEmbedUrl: "",                   // Google Maps embed link
   phone:       "+60 X-XXX XXXX",
   whatsapp:    "60XXXXXXXXX",        // digits only, for wa.me links
-  email:       "projects@ourcompany.com.my",
+  email:       "projects@best1malaysia.com",
   hours:       "Mon–Fri 9:00–18:00, Sat 9:00–13:00",
   social: { facebook: "", instagram: "", linkedin: "" },
   stats: {                           // REAL numbers only; hide a stat if unknown
@@ -140,26 +142,32 @@ export const pillars = [
 ];
 ```
 
-### 3.3 `data/projects.js` — structure
+### 3.3 `data/project_data.js` — structure
+
+One object per project. The file contains a commented **demo project** and full instructions: copy the demo block to add a project. Optional fields can be `""` / `[]` and that part of the page is hidden; projects without photos show a branded placeholder.
 
 ```js
 export const projects = [
   {
-    id: "office-fitout-kl-2025",
-    title: "Corporate Office Fit-Out",
-    client: "Confidential",                 // or client name with permission
-    sector: "Commercial",                   // Commercial | Residential | Construction | Hospitality
+    id: "office-fit-out-kl-2025",   // required, unique, lowercase-with-dashes; link = projects.html#<id>; photo folder name
+    published: true,                // required; false = hidden draft
+    featured: true,                 // required; also shown on the landing page
+    name: "Corporate Office Fit-Out",
+    category: "Commercial",         // Commercial | Construction | Residential | Hospitality (filter)
     location: "Kuala Lumpur",
     year: 2025,
-    size: "8,500 sq ft",
-    duration: "10 weeks",
-    scope: ["Space planning", "M&E works", "Ceiling & partition", "Carpentry"],
-    summary: "Two to three sentences: the brief, the challenge, the result.",
-    cover: "assets/media/projects/office-fitout-kl-2025/cover.webp",
-    gallery: ["01.webp", "02.webp", "03.webp"],
-    featured: true,
+    short_desc: "One sentence for the card.",
+    long_desc: ["Brief…", "Challenge…", "Result…"],   // paragraphs for the detail view
+    client: "Confidential",         // optional, name only with permission
+    size: "8,500 sq ft",            // optional
+    duration: "10 weeks",           // optional
+    scope: ["Space planning", "M&E works"],          // optional
+    image: "assets/media/projects/<id>/cover.webp",  // optional cover photo
+    gallery: [{ src: "…/01.webp", alt: "Open-plan workspace" }],          // optional
+    before_after: [{ before: "…/before-01.webp", after: "…/after-01.webp", caption: "Reception" }], // optional
   },
 ];
+export const projectCategories = ["Commercial", "Construction", "Residential", "Hospitality"];
 ```
 
 ---
@@ -213,7 +221,7 @@ Sections, in this order:
 3. **Key numbers:** 3–4 animated counters from `company.stats` (projects completed, years of experience, sq ft delivered, team size). Hide any stat that is still `null`.
    > *Replaces "charts" from the first draft: on a corporate site, big numbers read as premium; charts read as a dashboard.*
 4. **What we do:** the 3 featured pillars as large image cards, then a "View all services" link.
-5. **Featured projects:** 3–6 projects from `projects.js` where `featured: true`.
+5. **Featured projects:** 3–6 projects from `project_data.js` where `featured: true`.
 6. **How we work:** the project process as a 6-step horizontal timeline (stacked vertically on mobile):
    `Enquiry → Site Visit & Assessment → Design & Proposal → Contract & Schedule → Execution with Progress Updates → Handover & Warranty`
 7. **Why choose us:** 4 points, each with a short proof (e.g. *"Dedicated project manager on every job"*, *"Fixed written quotation, no hidden costs"*, *"Weekly progress reports with photos"*, *"Workmanship warranty"*). Use only what we can actually deliver.
@@ -238,14 +246,15 @@ Sections, in this order:
 - Each **category** = a card with one image, title, its list of services, and a **WhatsApp button** that opens `https://wa.me/<whatsapp>?text=<category whatsappText>` (pre-filled, URL-encoded).
 - Use **one image per category** (17 images), not one per service. Real project photos first; licensed stock only where we have none.
 
-### 5.4 Projects (`projects.html`) — NEW
+### 5.4 Our Projects (`projects.html`)
 
 Big clients judge us on past work before anything else. This page is essential.
 
-- Rendered from `data/projects.js`.
-- Filter by sector (All · Commercial · Residential · Construction · Hospitality).
+- Rendered from `data/project_data.js` by `assets/js/render-projects.js`.
+- Filter by category (All · Commercial · Construction · Residential · Hospitality). Only categories that have projects get a button; no filter bar when there is only one.
 - Grid of project cards (cover image, title, location, year, size).
-- Clicking a card opens a project detail view (modal or `projects.html#<id>`) with gallery, scope, size, duration and summary.
+- Clicking a card opens a detail view (`<dialog>`, deep-linkable as `projects.html#<id>`) with gallery (arrows, thumbnails, swipe, keyboard), story, scope, facts and a Request a Proposal button. Full-screen on mobile.
+- Photos are optional everywhere: no photo = branded placeholder.
 - Before/after images where available.
 
 ### 5.5 Contact Us (`contact.html`)
@@ -334,13 +343,13 @@ Each milestone has a branch, a deliverable and a **Definition of Done (DoD)**. A
 |---|---|---|---|
 | **M0** | Repo, hosting & domain setup | Repo with folder structure, `CNAME`, "Coming soon" `index.html` | Coming-soon page loads on the real domain over HTTPS |
 | **M1** | Design system | `DESIGN_SYSTEM.md` + `tokens.css`: colours, typography scale, spacing, buttons, cards, form fields, icon style | A test page shows every component; contrast checked |
-| **M2** | Media & assets | Logo (SVG + PNG), favicon set, OG share image, project photos (selected, edited, converted to WebP in 3 sizes), category images, icons | All files in `assets/media/`, named in lowercase-with-dashes, sizes within limits |
-| **M3** | Data files | `key_data.js`, `services.js`, `projects.js` filled with real content | No placeholder text remains except fields marked "pending" |
+| **M2** | Media & assets | Logo family (SVG + PNG), favicon set, OG share image, icons, `project_data.js` with a demo project + data-driven Our Projects page. Project photos are added later by the owner. | All files in `assets/media/`, named in lowercase-with-dashes, sizes within limits |
+| **M3** | Data files | `key_data.js`, `services.js` filled with real content (projects are added to `project_data.js` over time) | No placeholder text remains except fields marked "pending" |
 | **M4** | Layout shell | Nav (desktop + mobile menu), footer, floating WhatsApp button, page template, `404.html` | Works on all 4 test widths; all links and WhatsApp button work |
 | **M5** | Landing page | All 9 sections in 5.1 | DoD of section 7 met for this page |
 | **M6** | About Us page | Sections in 5.2 | Same as above |
 | **M7** | Services page | Data-driven page with pillar filter + WhatsApp per category | Filter + URL hash work; every category's WhatsApp link opens with the right text |
-| **M8** | Projects page | Data-driven portfolio with filter + project detail view | All projects display; gallery works on mobile |
+| **M8** | Projects page | Move the M2 Our Projects page into the M4 shell; add real projects as they arrive | All projects display; gallery works on mobile |
 | **M9** | Contact Us page | Proposal form connected to form service, map, details, privacy notice | A test submission arrives in the company inbox |
 | **M10** | SEO, analytics & launch QA | Meta/OG tags, JSON-LD, sitemap, robots, GA4 + Meta Pixel, Lighthouse checks, cross-browser test | Lighthouse ≥ 90 on every page; Search Console verified; site announced on Facebook |
 
@@ -363,9 +372,9 @@ M0–M3 can start earlier, in parallel with collecting project photos (business 
 
 ## 10. Content Checklist (collect before M3)
 
-- [ ] Final company legal name, brand name, SSM number, CIDB grade
+- [ ] Final company legal name, SSM number, CIDB grade (brand name: **Best 1 Malaysia**)
 - [ ] Office address, phone, WhatsApp number, company email (use the company domain, not Gmail)
-- [ ] Logo files (vector if possible)
+- [x] Logo files (supplied as PNG; vector versions traced in M2)
 - [ ] 6–15 completed projects: photos, location, year, size, duration, scope, short summary
 - [ ] Client permission for any names, logos or testimonials
 - [ ] 2–3 testimonials
