@@ -36,7 +36,7 @@
 /* Separator only between VISIBLE pillars (filtered ones are [hidden]) */
 .pillar:not([hidden]) ~ .pillar:not([hidden]) { margin-top: var(--space-8); padding-top: var(--space-8); border-top: 1px solid var(--color-border); }
 .pillar[hidden] { display: none; }
-.pillar__head { display: flex; gap: var(--space-4); align-items: flex-start; margin-bottom: var(--space-5); max-width: 820px; }
+.pillar__head { display: flex; gap: var(--space-4); align-items: flex-start; margin-bottom: var(--space-5); max-width: 51.25rem; }
 .pillar__num {
   font-family: var(--font-display); font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); line-height: 1.1;
   color: var(--color-accent-strong); font-variant-numeric: lining-nums;

@@ -82,6 +82,7 @@
 - **8 px scale:** 4 · 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128 (`--space-1` … `--space-9`).
 - **Section padding:** `--section-pad` = fluid 64 → 128 px.
 - **Container:** max 1240 px content, side padding 20 → 40 px.
+- **Wide screens:** spacing, container and layout widths are in `rem` (px values above are at the default 16 px root). `base.css` raises the root size to 17 px at ≥1600 px, 18 px at ≥1920 px and 20 px at ≥2400 px, so the whole design scales up rather than leaving empty margins. Breakpoints stay in px. Write new sizes in `rem`; small fixed details (icons, borders) may stay in px.
 - **Grids:** `.grid--2` / `--3` / `--4` use `auto-fit` with min column widths (420 / 300 / 240 px), so they collapse naturally on smaller screens.
 - **Nav height:** 80 px (used for anchor scroll offset).
 - **Breakpoints to test:** 360, 768, 1024, 1440 px.

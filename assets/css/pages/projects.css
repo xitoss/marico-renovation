@@ -10,12 +10,12 @@
 .projects-count { font-size: var(--fs-small); color: var(--color-text-muted); }
 
 /* auto-fill (not auto-fit) so 1–2 projects keep normal card width */
-#projects-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+#projects-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21.25rem), 1fr)); }
 
 
 /* ---- Detail view (dialog) ---------------------------------------------- */
 .project-dialog {
-  width: min(1080px, 100% - 32px);
+  width: min(67.5rem, 100% - 32px);
   max-height: calc(100% - 32px);
   margin: auto;
   padding: 0;

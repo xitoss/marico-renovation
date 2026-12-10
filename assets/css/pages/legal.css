@@ -3,7 +3,7 @@
    ========================================================================== */
 .legal { display: grid; gap: var(--space-6); }
 @media (min-width: 1024px) {
-  .legal { grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .legal { grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-8); align-items: start; }
   .legal__toc { position: sticky; top: calc(var(--nav-height) + var(--space-5)); }
 }
 
