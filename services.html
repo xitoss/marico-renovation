@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services | Renovation &amp; Construction Consultancy in Kuala Lumpur | Best 1 Malaysia</title>
+  <meta name="description" content="Commercial fit-outs, construction, home renovation, M&amp;E and finishing works. We match you with vetted, CIDB-registered partner contractors. Free for clients.">
+  <!-- Remove noindex at launch (M10) -->
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/media/brand/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/media/brand/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/media/brand/favicon/site.webmanifest">
+  <meta name="theme-color" content="#0F1B2D">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Best 1 Malaysia">
+  <meta property="og:title" content="Services | Best 1 Malaysia">
+  <meta property="og:description" content="Find the right CIDB-registered partner contractor for your building or renovation project. Free consultation for clients.">
+  <meta property="og:url" content="https://best1malaysia.com/services.html">
+  <meta property="og:image" content="https://best1malaysia.com/assets/media/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/services.css">
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/render-services.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+
+    <!-- 1. HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Services</span>
+        <h1>The right contractor for every part of your project</h1>
+        <p class="lead">Tell us what you need. We match you with vetted, CIDB-registered partner contractors and stay with you until handover. Free for clients.</p>
+      </div>
+    </section>
+
+    <!-- 2. DISCLOSURE LINE (repositioning rule: keep at the top of this page) -->
+    <div class="services-note">
+      <div class="container services-note__inner">
+        <svg class="icon" aria-hidden="true"><use href="assets/media/icons/sprite.svg#shield-check"></use></svg>
+        <p>All building and renovation works are carried out by independent, CIDB-registered partner contractors.</p>
+      </div>
+    </div>
+
+    <!-- 3. FILTER + PILLARS — rendered from data/services.js.
+         Filter updates the URL: services.html#commercial (pillar) or #plumbing (category). -->
+    <section class="section services" aria-label="Services">
+      <div class="services-toolbar">
+        <div class="container">
+          <div class="filter" id="services-filter" role="group" aria-label="Filter services"></div>
+        </div>
+      </div>
+      <div class="container" id="services-list">
+        <noscript><p>Please enable JavaScript to see our services.</p></noscript>
+      </div>
+    </section>
+
+    <!-- 4. CLOSING CALL TO ACTION -->
+    <section data-cta-band data-title="Not sure what you need? Talk to us first. It's free." data-text="Tell us about your project and we'll point you to the right CIDB-registered partner contractors."></section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

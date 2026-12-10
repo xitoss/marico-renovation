@@ -13,6 +13,35 @@
      Pillar images (landing page cards) can reuse a category photo.
    - `whatsappText` is the message pre-filled when a visitor taps the
      WhatsApp button on that category.
+   - `deliveredBy: "Marico"` marks the ONLY kind of work Marico does itself
+     (cleaning, MSIC 81210). Its button asks for a quote, not a consultation.
+     Everything else is done by independent, CIDB-registered partner contractors.
+
+   PHOTO CREDITS (Unsplash License: free to use, credit not required, kept here
+   for our records). Stock photos illustrate the type of work only: never
+   present them as projects by us or by a partner.
+     commercial-fit-out           Nastuh Abootalebi — https://unsplash.com/photos/photo-of-dining-table-and-chairs-inside-room-eHD8Y1Znfpk
+     commercial-interior-design   Thịnh Lưu — https://unsplash.com/photos/architectural-drawing-of-a-modern-office-interior-layout-S3cF3QeZ7Zs
+     construction                 Alexey Romanov — https://unsplash.com/photos/brown-concrete-building-during-daytime-GpZNEqQ9Ixg
+     roofing-waterproofing        Verstappen Photography — https://unsplash.com/photos/brown-roof-across-blue-sky-oWxYqUeTYhY
+     renovation                   Stefan Lehner — https://unsplash.com/photos/room-renovation-with-metal-support-poles-biRt6RXejuk
+     carpentry-built-ins          Clay Banks — https://unsplash.com/photos/modern-kitchen-with-wooden-cabinets-and-stainless-steel-appliances-htmZWzApbJE
+     electrical                   mostafa mahmoudi — https://unsplash.com/photos/a-bunch-of-wires-are-plugged-into-a-switch-box-47jO5Y8nsYo
+     plumbing                     Samuel  Sianipar — https://unsplash.com/photos/grayscale-photography-of-metal-pipes-scUBcasSvbE
+     air-conditioning             Everett Pachmann — https://unsplash.com/photos/a-white-air-conditioner-sitting-on-top-of-a-brick-wall-JsPkVrHMQoo
+     security-smart-home          Scott Webb — https://unsplash.com/photos/two-bullet-surveillance-cameras-attached-on-wall-yekGLpc3vro
+     painting                     Andrew Itaga — https://unsplash.com/photos/a-person-using-a-paint-roller-to-paint-a-wall-rMVjOX8nm2U
+     flooring-tiling              burin rujjanapan — https://unsplash.com/photos/a-hammer-sitting-on-top-of-a-pile-of-tile-VVEAyeiavdw
+     ceiling-partition            SJ 📸 — https://unsplash.com/photos/white-ceiling-with-light-fixture-M8LiVogRPAE
+     glass-aluminium              Caroline Badran — https://unsplash.com/photos/modern-dining-room-with-chairs-around-a-table-LCzQE5dOGrk
+     metal-works                  Waldemar Brandt — https://unsplash.com/photos/black-metal-gate-near-green-trees-during-daytime-6vVEd4LOxl0
+     landscaping                  Look Up Look Down Photography — https://unsplash.com/photos/a-white-house-with-a-green-lawn-and-stairs--o7ASOHDV9E
+     maintenance                  Elena Rouame — https://unsplash.com/photos/red-and-silver-hand-tool-9JU2CKqtw0M
+     cleaning                     Toon Lambrechts — https://unsplash.com/photos/person-mopping-clinical-hallway-floor-0FTI9ceTUOc
+
+   WORDING (legal): we are a consultancy & referral service, not a contractor.
+   Never write "we build / renovate / install / repair" or "we manage the work".
+   Write "our partner contractors …" / "find the right contractor for …".
    ========================================================================== */
 
 export const pillars = [
@@ -21,35 +50,35 @@ export const pillars = [
     id: "commercial",
     title: "Commercial & Corporate",
     filterLabel: "Commercial",
-    summary: "Office, retail and F&B fit-outs delivered on schedule, with minimal disruption to your business.",
+    summary: "Office, retail and F&B fit-outs by partner contractors who know how to work around a running business.",
     featured: true,
     icon: "building-2",
-    image: "",
+    image: "assets/media/services/commercial-fit-out.webp",
     categories: [
       {
         id: "commercial-fit-out",
         title: "Commercial Fit-Out",
         icon: "store",
-        image: "",
+        image: "assets/media/services/commercial-fit-out.webp",
         services: [
           "Office & commercial renovation",
           "Shop lot / retail fit-out",
           "Restaurant & F&B fit-out",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a proposal for a commercial fit-out project.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about a commercial fit-out.",
       },
       {
         id: "commercial-interior-design",
         title: "Commercial Interior Design",
         icon: "pencil-ruler",
-        image: "",
+        image: "assets/media/services/commercial-interior-design.webp",
         services: [
           "Space planning & layout",
           "3D rendering & visualisation",
           "Design & build packages",
           "Commercial interior design",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like to discuss interior design / design & build for a commercial space.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about interior design / design & build for a commercial space.",
       },
     ],
   },
@@ -59,16 +88,16 @@ export const pillars = [
     id: "construction",
     title: "Construction & Building",
     filterLabel: "Construction",
-    summary: "New builds, extensions and structural works, from permit to handover.",
+    summary: "New builds, extensions and structural works by CIDB-registered partner contractors, from permit assistance to handover.",
     featured: true,
     icon: "brick-wall",
-    image: "",
+    image: "assets/media/services/construction.webp",
     categories: [
       {
         id: "construction",
         title: "Construction",
         icon: "brick-wall",
-        image: "",
+        image: "assets/media/services/construction.webp",
         services: [
           "New bungalow / house build",
           "House extension (kitchen, rear, side)",
@@ -81,13 +110,13 @@ export const pillars = [
           "Drainage & earthworks",
           "Building plan & permit assistance",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a proposal for a construction / extension project.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about a construction / extension project.",
       },
       {
         id: "roofing-waterproofing",
         title: "Roofing & Waterproofing",
         icon: "umbrella",
-        image: "",
+        image: "assets/media/services/roofing-waterproofing.webp",
         services: [
           "Roof replacement (tiles, metal deck)",
           "Roof leak repair",
@@ -97,7 +126,7 @@ export const pillars = [
           "Ceiling stain & water damage repair",
           "Skylight installation",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I need help with roofing / waterproofing.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about roofing / waterproofing.",
       },
     ],
   },
@@ -107,16 +136,16 @@ export const pillars = [
     id: "residential",
     title: "Residential Renovation",
     filterLabel: "Residential",
-    summary: "Whole-house renovation and bespoke carpentry for landed homes and condominiums.",
+    summary: "Find the right contractor for whole-house renovation and bespoke carpentry, for landed homes and condominiums.",
     featured: true,
     icon: "house",
-    image: "",
+    image: "assets/media/services/carpentry-built-ins.webp",
     categories: [
       {
         id: "renovation",
         title: "Renovation",
         icon: "house",
-        image: "",
+        image: "assets/media/services/renovation.webp",
         services: [
           "Whole-house renovation",
           "Landed house renovation",
@@ -127,13 +156,13 @@ export const pillars = [
           "Old house restoration",
           "Rental unit refresh (for landlords)",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a proposal for a home renovation.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about a home renovation.",
       },
       {
         id: "carpentry-built-ins",
         title: "Carpentry & Built-ins",
         icon: "sofa",
-        image: "",
+        image: "assets/media/services/carpentry-built-ins.webp",
         services: [
           "Kitchen cabinets",
           "Wardrobes & walk-in closets",
@@ -143,7 +172,7 @@ export const pillars = [
           "Door installation & replacement",
           "Custom furniture",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a quote for carpentry / built-in furniture.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about carpentry / built-in furniture.",
       },
     ],
   },
@@ -153,7 +182,7 @@ export const pillars = [
     id: "mep",
     title: "Building Services (M&E)",
     filterLabel: "M&E",
-    summary: "Electrical, plumbing, air-conditioning and security systems, installed and certified.",
+    summary: "Electrical, plumbing, air-conditioning and security works by partner contractors with the right licences for the job.",
     featured: false,
     icon: "plug-zap",
     image: "",
@@ -162,7 +191,7 @@ export const pillars = [
         id: "electrical",
         title: "Electrical",
         icon: "zap",
-        image: "",
+        image: "assets/media/services/electrical.webp",
         services: [
           "Full house rewiring",
           "New wiring & power points",
@@ -176,13 +205,13 @@ export const pillars = [
           "Solar panel installation",
           "Electrical safety inspection",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I need electrical works done.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about electrical works.",
       },
       {
         id: "plumbing",
         title: "Plumbing",
         icon: "droplets",
-        image: "",
+        image: "assets/media/services/plumbing.webp",
         services: [
           "Pipe replacement",
           "Leak detection & repair",
@@ -195,13 +224,13 @@ export const pillars = [
           "Clogged drain & toilet unclogging",
           "Sewerage & manhole repair",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I need plumbing works done.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about plumbing works.",
       },
       {
         id: "air-conditioning",
         title: "Air-Conditioning",
         icon: "air-vent",
-        image: "",
+        image: "assets/media/services/air-conditioning.webp",
         services: [
           "Aircon installation",
           "Piping & trunking works",
@@ -209,20 +238,20 @@ export const pillars = [
           "Aircon repair & gas top-up",
           "Aircon relocation / dismantling",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I need air-conditioning installation / servicing.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about air-conditioning installation / servicing.",
       },
       {
         id: "security-smart-home",
         title: "Security & Smart Home",
         icon: "cctv",
-        image: "",
+        image: "assets/media/services/security-smart-home.webp",
         services: [
           "CCTV installation",
           "Alarm systems",
           "Digital door locks",
           "Smart home setup",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a quote for CCTV / security / smart home.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about CCTV / security / smart home.",
       },
     ],
   },
@@ -232,7 +261,7 @@ export const pillars = [
     id: "finishes",
     title: "Finishes & Specialist Works",
     filterLabel: "Finishes",
-    summary: "Painting, flooring, ceilings, glass, metal and landscape works finished to a high standard.",
+    summary: "Painting, flooring, ceilings, glass, metal and landscape works by specialist partner contractors.",
     featured: false,
     icon: "paint-roller",
     image: "",
@@ -241,7 +270,7 @@ export const pillars = [
         id: "painting",
         title: "Painting",
         icon: "paint-roller",
-        image: "",
+        image: "assets/media/services/painting.webp",
         services: [
           "Interior painting",
           "Exterior painting",
@@ -254,13 +283,13 @@ export const pillars = [
           "Wood & door varnishing",
           "Metal gate & grille painting",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a quote for painting works.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about painting works.",
       },
       {
         id: "flooring-tiling",
         title: "Flooring & Tiling",
         icon: "layout-grid",
-        image: "",
+        image: "assets/media/services/flooring-tiling.webp",
         services: [
           "Floor tiling (ceramic, porcelain)",
           "Wall tiling",
@@ -270,26 +299,26 @@ export const pillars = [
           "Marble polishing & restoration",
           "Tile re-grouting & hollow tile repair",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a quote for flooring / tiling.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about flooring / tiling.",
       },
       {
         id: "ceiling-partition",
         title: "Ceiling & Partition",
         icon: "lamp-ceiling",
-        image: "",
+        image: "assets/media/services/ceiling-partition.webp",
         services: [
           "Plaster ceiling",
           "Cornice & L-box design",
           "Drywall / gypsum partitions",
           "Ceiling repair",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a quote for ceiling / partition works.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about ceiling / partition works.",
       },
       {
         id: "glass-aluminium",
         title: "Glass & Aluminium",
         icon: "app-window",
-        image: "",
+        image: "assets/media/services/glass-aluminium.webp",
         services: [
           "Aluminium windows & sliding doors",
           "Glass partitions",
@@ -297,13 +326,13 @@ export const pillars = [
           "Mirrors & glass panels",
           "Window replacement",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a quote for glass / aluminium works.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about glass / aluminium works.",
       },
       {
         id: "metal-works",
         title: "Metal Works",
         icon: "fence",
-        image: "",
+        image: "assets/media/services/metal-works.webp",
         services: [
           "Main gates & autogates",
           "Window & door grilles",
@@ -311,13 +340,13 @@ export const pillars = [
           "Awnings",
           "Stainless steel works",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a quote for metal works (gates, grilles, railings).",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about metal works (gates, grilles, railings).",
       },
       {
         id: "landscaping",
         title: "Landscaping",
         icon: "trees",
-        image: "",
+        image: "assets/media/services/landscaping.webp",
         services: [
           "Garden design & landscaping",
           "Hardscape (pathways, paving, decking)",
@@ -328,7 +357,7 @@ export const pillars = [
           "Tree trimming & cutting",
           "Garden maintenance",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a quote for landscaping works.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about landscaping works.",
       },
     ],
   },
@@ -338,7 +367,7 @@ export const pillars = [
     id: "maintenance",
     title: "Maintenance & Aftercare",
     filterLabel: "Maintenance",
-    summary: "Maintenance contracts, repairs and post-renovation cleaning to keep your property at its best.",
+    summary: "Repairs and maintenance through our partner network, plus post-renovation cleaning.",
     featured: false,
     icon: "wrench",
     image: "",
@@ -347,7 +376,7 @@ export const pillars = [
         id: "maintenance",
         title: "Maintenance",
         icon: "wrench",
-        image: "",
+        image: "assets/media/services/maintenance.webp",
         services: [
           "Annual maintenance contracts",
           "Small repairs & fixes",
@@ -355,19 +384,20 @@ export const pillars = [
           "Curtain & blind installation",
           "Furniture assembly",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like to ask about maintenance / repairs.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a free consultation about maintenance / repairs.",
       },
       {
         id: "cleaning",
         title: "Cleaning",
         icon: "sparkles",
-        image: "",
+        image: "assets/media/services/cleaning.webp",
+        deliveredBy: "Marico",           // done by Marico itself (MSIC 81210), incl. debris disposal
         services: [
           "Post-renovation cleaning",
           "Move-in / move-out cleaning",
           "Debris & waste disposal",
         ],
-        whatsappText: "Hi Best 1 Malaysia, I'd like a quote for cleaning services.",
+        whatsappText: "Hi Best 1 Malaysia, I'd like a quote for post-renovation cleaning.",
       },
     ],
   },

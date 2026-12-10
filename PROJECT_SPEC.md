@@ -244,6 +244,9 @@ Contact persons (name, role, photo, phone, WhatsApp, email) live in `contactPers
 - **Filter bar by pillar** (All · Commercial · Construction · Residential · M&E · Finishes · Maintenance). Filtering updates the URL hash (e.g. `services.html#commercial`) so pillars can be linked from ads and social posts.
 - Each **category** = a card with one image, title, its list of services, and a **WhatsApp button** that opens `https://wa.me/<whatsapp>?text=<category whatsappText>` (pre-filled, URL-encoded).
 - Use **one image per category** (18 images), not one per service. Real project photos first; licensed stock only where we have none.
+- Repositioned (M7): one line under the hero: *"All building and renovation works are carried out by independent, CIDB-registered partner contractors."* Pillar summaries use referral wording ("by our partner contractors", "find the right contractor for …"). WhatsApp messages ask for a free consultation.
+- Cleaning (`deliveredBy: "Marico"`) is the only category Marico delivers itself: its button asks for a quote instead of a consultation (no badge shown).
+- A category can also be linked directly: `services.html#plumbing` opens its pillar and scrolls to the card.
 
 ### 5.4 Our Projects (`projects.html`)
 

@@ -124,6 +124,17 @@ a.card:hover .card__media img, .card--interactive:hover .card__media img { trans
   letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-accent);
 }
 
+/* Navy grid pattern + icon: placeholder for pillar & service cards without a photo */
+.media-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(176, 141, 87, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 141, 87, 0.08) 1px, transparent 1px),
+    linear-gradient(160deg, #22344F 0%, var(--color-dark) 70%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+}
+.media-pattern .icon { position: absolute; top: var(--space-5); right: var(--space-5); width: 56px; height: 56px; color: var(--color-accent); opacity: 0.55; stroke-width: 1; }
+
 /* ---- Badge / tag -------------------------------------------------------- */
 .tag {
   display: inline-flex; align-items: center;
