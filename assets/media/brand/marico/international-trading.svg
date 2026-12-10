@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25">
+  <!-- International trading: globe with a trade route around it. Best 1 Malaysia icon style (navy + gold) -->
+  <circle cx="22" cy="22" r="14" stroke="#0F1B2D"/>
+  <ellipse cx="22" cy="22" rx="6" ry="14" stroke="#0F1B2D"/>
+  <path stroke="#0F1B2D" d="M8 22h28M10 15h24M10 29h24"/>
+  <path stroke="#fff" stroke-width="6" d="M5 32Q23 46 41 23"/>
+  <path stroke="#B08D57" d="M5 32Q23 46 41 23"/>
+  <path stroke="#B08D57" d="M35.3 24.6L41 23l-.4 6"/>
+</svg>

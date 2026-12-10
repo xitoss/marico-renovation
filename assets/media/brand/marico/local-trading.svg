@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25">
+  <!-- Local trading: delivery truck with goods. Best 1 Malaysia icon style (navy + gold) -->
+  <path stroke="#0F1B2D" d="M4 13h24v19H4zM28 19h8l7 8v5H28z"/>
+  <path stroke="#0F1B2D" d="M33 19v8h10"/>
+  <circle cx="12" cy="34" r="4" stroke="#0F1B2D" fill="#fff"/>
+  <circle cx="35" cy="34" r="4" stroke="#0F1B2D" fill="#fff"/>
+  <path stroke="#B08D57" d="M10 18h10v8H10zM15 18v3"/>
+</svg>

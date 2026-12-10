@@ -93,6 +93,7 @@ a.card:hover .card__media img, .card--interactive:hover .card__media img { trans
 .feature p { color: var(--color-text-muted); }
 .section--dark .feature { border-color: rgba(247, 245, 241, 0.2); }
 .section--dark .feature .icon-accent { color: var(--color-accent); }
+.why-grid .feature h3 { font-size: var(--fs-h4); }   /* "Why choose us": landing + About */
 
 /* ---- Stats (key numbers) ------------------------------------------------ */
 .stat { display: flex; flex-direction: column; gap: var(--space-1); }
@@ -267,6 +268,17 @@ body.menu-open { overflow: hidden; }
 .page-hero h1 { color: var(--color-text-on-dark); margin-top: var(--space-3); max-width: 18ch; }
 .page-hero .eyebrow { color: var(--color-accent); }
 .page-hero .lead { margin-top: var(--space-4); color: var(--color-text-on-dark-muted); }
+
+/* Page hero with a photo (JS adds .page-hero--photo + .page-hero__media) */
+.page-hero--photo { position: relative; isolation: isolate; overflow: hidden; padding-top: calc(var(--nav-height) + clamp(96px, 14vw, 200px)); }
+.page-hero__media { position: absolute; inset: 0; z-index: -1; }
+.page-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 70%; }
+.page-hero__media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(15, 27, 45, 0.92) 0%, rgba(15, 27, 45, 0.72) 45%, rgba(15, 27, 45, 0.35) 100%),
+              linear-gradient(0deg, rgba(15, 27, 45, 0.6) 0%, transparent 50%);
+}
+@media (max-width: 767px) { .page-hero__media::after { background: rgba(15, 27, 45, 0.78); } }
 
 /* Pages with no dark hero: push content below the fixed bar */
 body[data-header="solid"] main { padding-top: var(--nav-height); }

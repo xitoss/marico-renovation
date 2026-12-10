@@ -225,14 +225,18 @@ Sections, in this order:
 
 ### 5.2 About Us (`about.html`)
 
-1. Hero with team or site photo
-2. Our story / history (short timeline of milestones)
-3. Mission & vision
-4. Our expertise: sectors served (commercial, residential, hospitality, industrial) + in-house trades
-5. Our team: leadership photos and short bios (optional, recommended for big clients)
-6. Credentials: SSM, CIDB, insurance, safety practices
-7. Why choose us (can reuse the landing component)
-8. Call to action band
+Repositioned (M6): Best 1 Malaysia is a project consultancy & referral service operated by Marico Business Services Sdn. Bhd., not a contractor. All works are done by independent, CIDB-registered partner contractors.
+
+1. Hero: "About Best 1 Malaysia" + "A building & renovation project consultancy by Marico Business Services." (optional photo of our own people, never a contractor's site)
+2. Who we are: what the service does, works by CIDB-registered partner contractors, free for clients
+3. Backed by Marico Business Services: company description, Marico logo, link to maricobusiness.com (no years in business, shareholding or capital)
+4. Our approach: Integrity, Quality, Reliability, Partnership
+5. How we choose our partners: CIDB registration, insurance, past work, references, written quotations
+   + a small secondary block "Also part of Marico Business Services": other Marico businesses (logo, name, category, one line, website) from `about.operator.businesses`
+6. Company details: registered name, company no., registered address (Companies Act 2016 s.30)
+7. Call to action band
+
+Contact persons (name, role, photo, phone, WhatsApp, email) live in `contactPersons` and are shown on the Contact page (5.5), not here.
 
 ### 5.3 Services (`services.html`)
 
@@ -257,6 +261,7 @@ Big clients judge us on past work before anything else. This page is essential.
 - **Request a Proposal form** with fields: name*, company, phone*, email*, project type (dropdown = pillars), project location, estimated budget range (dropdown), preferred timeline (dropdown), message, file attachment (optional, depends on form service), consent checkbox*.
 - Success and error messages shown on the page without a reload.
 - Contact details from `company_data.js`: phone, WhatsApp, email, office address, business hours.
+- Contact persons from `contactPersons`: photo (or initials), name, role, tap-to-call, WhatsApp and email links.
 - Google Maps embed.
 - Short privacy notice (PDPA 2010): what we collect and why, and that we never sell data.
 
@@ -344,7 +349,7 @@ Each milestone has a branch, a deliverable and a **Definition of Done (DoD)**. A
 | **M3** | Data files | `company_data.js`, `services.js` filled with real content (projects are added to `project_data.js` over time) | No placeholder text remains except fields marked "pending" |
 | **M4** | Layout shell | Nav (desktop + mobile menu), footer, floating WhatsApp button, page template, `404.html` | Works on all 4 test widths; all links and WhatsApp button work |
 | **M5** | Landing page | All 9 sections in 5.1 | DoD of section 7 met for this page |
-| **M6** | About Us page | Sections in 5.2 | Same as above |
+| **M6** | About Us page (repositioned) | Sections in 5.2, referral & consultancy wording | Same as above |
 | **M7** | Services page | Data-driven page with pillar filter + WhatsApp per category | Filter + URL hash work; every category's WhatsApp link opens with the right text |
 | **M8** | Projects page | Move the M2 Our Projects page into the M4 shell; add real projects as they arrive | All projects display; gallery works on mobile |
 | **M9** | Contact Us page | Proposal form connected to form service, map, details, privacy notice | A test submission arrives in the company inbox |

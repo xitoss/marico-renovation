@@ -6,7 +6,7 @@
 - [x] M3 — Data files
 - [x] M4 — Layout shell
 - [x] M5 — Landing page
-- [ ] M6 — About Us page
+- [x] M6 — About Us page (repositioned)
 - [ ] M7 — Services page
 - [ ] M8 — Projects page
 - [ ] M9 — Contact Us page

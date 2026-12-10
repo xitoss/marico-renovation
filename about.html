@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Building &amp; Renovation Consultancy in Kuala Lumpur | Best 1 Malaysia</title>
+  <meta name="description" content="Best 1 Malaysia is a building &amp; renovation project consultancy by Marico Business Services Sdn. Bhd. We match you with vetted, CIDB-registered partner contractors. Free for clients.">
+  <!-- Remove noindex at launch (M10) -->
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/media/brand/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/media/brand/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/media/brand/favicon/site.webmanifest">
+  <meta name="theme-color" content="#0F1B2D">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Best 1 Malaysia">
+  <meta property="og:title" content="About Us | Best 1 Malaysia">
+  <meta property="og:description" content="A building &amp; renovation project consultancy by Marico Business Services. We match you with vetted, CIDB-registered partner contractors. Free for clients.">
+  <meta property="og:url" content="https://best1malaysia.com/about.html">
+  <meta property="og:image" content="https://best1malaysia.com/assets/media/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/about.css">
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/about.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+
+    <!-- 1. HERO — optional photo from company_data.js → about.heroImage -->
+    <section class="page-hero about-hero" id="about-hero">
+      <div class="container">
+        <span class="eyebrow">About us</span>
+        <h1>About Best 1 Malaysia</h1>
+        <p class="lead">A building &amp; renovation project consultancy by Marico Business Services.</p>
+      </div>
+    </section>
+
+    <!-- 2. WHO WE ARE — about.whoWeAre + about.highlights -->
+    <section class="section" id="who" aria-labelledby="who-title">
+      <div class="container who">
+        <div class="who__head reveal">
+          <span class="eyebrow">Who we are</span>
+          <h2 id="who-title">The right contractor, and someone on your side</h2>
+        </div>
+        <div class="who__body reveal">
+          <div class="who__text" id="who-text"></div>
+          <ul class="who__points" id="who-points" role="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BACKED BY MARICO BUSINESS SERVICES — about.operator -->
+    <section class="section section--white" id="operator" aria-labelledby="operator-title">
+      <div class="container operator">
+        <div class="operator__logo reveal" id="operator-logo"></div>
+        <div class="operator__body reveal">
+          <span class="eyebrow">Backed by Marico Business Services</span>
+          <h2 id="operator-title">Part of Marico Business Services Sdn. Bhd.</h2>
+          <div class="operator__text" id="operator-text"></div>
+        </div>
+      </div>
+      <!-- Other Marico businesses — about.operator.businesses (empty = hidden) -->
+      <div class="container group" id="group">
+        <h3 class="group__title" id="group-title">Also part of Marico Business Services</h3>
+        <ul class="group__list" id="group-list" role="list" aria-labelledby="group-title"></ul>
+      </div>
+    </section>
+
+    <!-- 4. OUR APPROACH — about.values -->
+    <!-- CONFIRM WITH OWNER -->
+    <section class="section" id="approach" aria-labelledby="approach-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our approach</span>
+          <h2 id="approach-title">What we stand for</h2>
+        </div>
+        <div class="grid grid--4 values" id="value-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. HOW WE CHOOSE OUR PARTNERS — about.partnerChecks -->
+    <!-- CONFIRM WITH OWNER -->
+    <section class="section section--dark" id="partners" aria-labelledby="partners-title">
+      <div class="container partners">
+        <div class="section-head reveal">
+          <span class="eyebrow">How we choose our partners</span>
+          <h2 id="partners-title">Every partner contractor is checked before we introduce them</h2>
+          <p class="lead">All works are carried out by independent, CIDB-registered partner contractors, who contract directly with you.</p>
+        </div>
+        <ul class="checklist reveal" id="check-list" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- 6. COMPANY DETAILS — company.legalName, regNo, address (Companies Act 2016 s.30) -->
+    <section class="section" id="company" aria-labelledby="company-title">
+      <div class="container">
+        <div class="company-card reveal">
+          <h2 class="company-card__title" id="company-title">Company details</h2>
+          <dl class="company-card__list" id="company-list"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CLOSING CALL TO ACTION -->
+    <section data-cta-band data-title="Planning a project? Talk to us first. It's free." data-text="Tell us what you're planning and we'll match you with the right CIDB-registered partner contractors."></section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

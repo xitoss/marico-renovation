@@ -18,7 +18,7 @@
    -------------------------------------------------------------------------- */
 export const company = {
   brandName:   "Best 1 Malaysia",
-  legalName:   "Marico Business Services Sdn Bhd",              // DEMO: exact name as on SSM certificate
+  legalName:   "Marico Business Services Sdn. Bhd.",   // exact name as on SSM certificate
   regNo:       "202501053357 (1654763-A)",               // DEMO: SSM registration number
   tagline:     "Building & Renovation Contractor",
   // One or two sentences: used in the footer, Google results and social shares.
@@ -125,43 +125,95 @@ export const home = {
 };
 
 /* --------------------------------------------------------------------------
-   7. ABOUT US
+   7. ABOUT US — about.html
+   Best 1 Malaysia is a project consultancy & referral service, NOT a
+   contractor. All works are done by independent, CIDB-registered partner
+   contractors. Never write that we build, renovate, manage or supervise.
    -------------------------------------------------------------------------- */
 export const about = {
-  // Short intro paragraphs at the top of the About page.
-  intro: [
-    "Best 1 Malaysia was founded to give developers, businesses and property owners one accountable contractor from design to handover.",
-    "Today our in-house team and trusted trade partners deliver commercial fit-outs, building works and whole-house renovations across the Klang Valley.",
-  ],
-  mission: "To deliver every project safely, on schedule and to the agreed budget, with clear communication from the first site visit to the final handover.",
-  vision:  "To be the contractor Malaysian businesses and homeowners trust first for projects that matter.",
+  // Photo behind the About headline (landscape, ~1920 px, WebP, < 300 KB).
+  // Use a photo of OUR people (e.g. a client consultation), never of a
+  // contractor's workers or site. "" = plain navy background.
+  heroImage:    "",
+  heroImageAlt: "",
 
-  // Company history, oldest first.
-  milestones: [
-    { year: 2015, title: "Company founded",          text: "Started as a renovation contractor in Petaling Jaya." },
-    { year: 2018, title: "First commercial fit-out", text: "Completed our first full office fit-out for a corporate client." },
-    { year: 2021, title: "CIDB upgrade",             text: "Upgraded our CIDB grade to take on larger building works." },
-    { year: 2025, title: "100+ projects",            text: "Passed 100 completed projects across commercial and residential sectors." },
+  // About → Who we are
+  whoWeAre: [
+    "Best 1 Malaysia helps homeowners, businesses and property owners find the right contractors for their building and renovation projects, and supports them from the first consultation to handover.",
+    "All works are carried out by independent, CIDB-registered partner contractors. You sign directly with the contractor you choose, and we stay with you as your single point of contact. Our service is free for clients.",
   ],
-
-  // Sectors we serve (About → Our expertise).
-  sectors: [
-    { id: "commercial",  title: "Commercial",  text: "Offices, retail, showrooms and F&B outlets.",       icon: "building-2" },
-    { id: "residential", title: "Residential", text: "Landed homes, condominiums and rental properties.", icon: "house" },
-    { id: "hospitality", title: "Hospitality", text: "Restaurants, cafés and boutique hotels.",           icon: "utensils" },
-    { id: "industrial",  title: "Industrial",  text: "Warehouses, factories and workshops.",              icon: "warehouse" },
+  // Short points shown beside "Who we are".
+  highlights: [
+    { text: "CIDB-registered partner contractors only", icon: "badge-check" },
+    { text: "Free for clients",                         icon: "tag" },
+    { text: "One point of contact, start to handover",  icon: "user" },
   ],
 
-  // Trades done by our own team (not subcontracted). Only list what is true.
-  inHouseTrades: ["Project management", "Carpentry", "Painting", "Tiling", "Electrical", "Plumbing"],  // DEMO
+  // About → Backed by Marico Business Services
+  // Do NOT add years in business (incorporated 14 Nov 2025), shareholding or capital.
+  operator: {
+    name: "Marico Business Services Sdn. Bhd.",
+    url:  "https://www.maricobusiness.com",
+    logo: "assets/media/brand/marico-logo.webp",
+    text: [
+      "Marico Business Services Sdn. Bhd. is a Kuala Lumpur-based diversified business services company. Its activities span trading, general consultancy, technology and cleaning / service work.",
+      "Best 1 Malaysia is Marico's building and renovation consultancy service, built on its consultancy and business-development activity.",
+    ],
 
-  // Leadership. Leave the list empty [] to hide the Team section.
-  // photo: "assets/media/team/<name>.webp" (square, ~600 px), or "" for initials.
-  team: [
-    { name: "Team Member Name (Demo)", role: "Managing Director", bio: "DEMO: One or two sentences on experience and what they lead.", photo: "" },
-    { name: "Team Member Name (Demo)", role: "Project Director",  bio: "DEMO: One or two sentences on experience and what they lead.", photo: "" },
+    // Other Marico businesses (About → "Also part of Marico Business Services").
+    // A small, secondary block. Empty list [] = hidden. Shown in this order.
+    //   name      REQUIRED  e.g. "Marico Trading"
+    //   category  REQUIRED  short label, e.g. "Local trading", "E-commerce", "International trading"
+    //   text      OPTIONAL  one sentence on what it does (max ~110 characters)
+    //   logo      OPTIONAL  "assets/media/brand/marico/<name>.webp": transparent background,
+    //                       square, about 256 px. Shown small (44 px), so use the
+    //                       icon/symbol, not a wide wordmark. "" = initials on a navy tile.
+    //   url       OPTIONAL  full website link, e.g. "https://…". "" = card without a link.
+    businesses: [
+      { name: "Marico Fresh", category: "E-commerce",
+        text: "Online grocery for fresh food and everyday essentials. Good food, great prices.",
+        logo: "assets/media/brand/marico/marico-fresh.webp",   // full logo: marico-fresh-logo.webp
+        url: "https://www.maricofresh.com" },
+      { name: "Marico Local Trading", category: "Local trading",
+        text: "Sourcing and supply of goods for businesses across Malaysia.",
+        logo: "assets/media/brand/marico/local-trading.svg",
+        url: "https://www.maricobusiness.com" },
+      { name: "Marico International Trading", category: "International trading",
+        text: "Import and export trade between Malaysia and overseas partners.",
+        logo: "assets/media/brand/marico/international-trading.svg",
+        url: "https://www.maricobusiness.com" },
+    ],
+  },
+
+  // About → Our approach (Marico's values, rewritten for this service)
+  values: [                                              // CONFIRM WITH OWNER
+    { title: "Integrity",   text: "Honest, independent advice. We explain your options plainly, including what each contractor will and won't do.", icon: "shield-check" },
+    { title: "Quality",     text: "We introduce only partner contractors whose registration, insurance and past work we have checked.",          icon: "badge-check" },
+    { title: "Reliability", text: "We reply promptly, follow up when we say we will, and keep you updated until handover.",                       icon: "calendar-check" },
+    { title: "Partnership", text: "Long-term relationships with clients and contractors, so every introduction is built on trust.",               icon: "handshake" },
   ],
+
+  // About → How we choose our partners. Only list checks we really do.
+  partnerChecks: [                                       // CONFIRM WITH OWNER
+    "Valid CIDB registration in the right grade and category for your project",
+    "Valid insurance cover",
+    "Past work we have reviewed",
+    "References from previous clients",
+    "Clear, itemised written quotations",
+  ],
+
 };
+
+/* --------------------------------------------------------------------------
+   7b. CONTACT PERSONS — shown on the Contact page (M9). Empty list [] = hidden.
+   photo:    "assets/media/team/<name>.webp" (square, ~600 px), or "" for initials
+   phone:    shown as written, e.g. "+60 12-345 6789" ("" = hidden)
+   whatsapp: digits only, starting 60, e.g. "60123456789" ("" = hidden)
+   email:    e.g. "name@maricobusiness.com" ("" = hidden)
+   -------------------------------------------------------------------------- */
+export const contactPersons = [                          // CONFIRM WITH OWNER: permission to show name/photo
+  { name: "Md Aminul Islam", role: "Founder & CEO, Marico Business Services", photo: "", phone: "", whatsapp: "", email: "" },
+];
 
 /* --------------------------------------------------------------------------
    8. HOW WE WORK — 6-step process (landing page timeline)

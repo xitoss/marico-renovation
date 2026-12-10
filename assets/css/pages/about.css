@@ -1,0 +1,105 @@
+/* ==========================================================================
+   About Us page (about.html)
+   Section order & backgrounds:
+   hero (navy) → who we are (off-white) → backed by Marico (white) →
+   our approach (off-white) → how we choose partners (navy) →
+   company details (off-white) → CTA band → footer
+   ========================================================================== */
+
+/* ---- 1. Hero ------------------------------------------------------------ */
+.about-hero .lead { max-width: 56ch; }
+
+/* ---- 2. Who we are ------------------------------------------------------ */
+.who { display: grid; gap: var(--space-5); }
+.who__head h2 { margin-top: var(--space-3); max-width: 18ch; }
+.who__text p { font-size: var(--fs-lead); color: var(--color-text-muted); max-width: 60ch; }
+.who__text p + p { margin-top: var(--space-3); }
+.who__points { display: grid; gap: var(--space-3); margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-border-strong); }
+.who__points li { display: flex; align-items: center; gap: var(--space-3); font-weight: var(--fw-medium); color: var(--color-dark); }
+.who__points .icon { color: var(--color-accent-strong); }
+@media (min-width: 1024px) {
+  .who { grid-template-columns: 5fr 7fr; gap: var(--space-8); align-items: start; }
+}
+
+/* ---- 3. Backed by Marico ------------------------------------------------ */
+.operator { display: grid; gap: var(--space-6); align-items: center; }
+.operator__logo {
+  display: grid; place-items: center; padding: var(--space-6);
+  background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+}
+.operator__logo img { width: auto; height: clamp(160px, 22vw, 260px); }
+.operator__logo a { display: block; transition: opacity var(--dur-base) var(--ease); }
+.operator__logo a:hover { opacity: 0.85; }
+.operator__body h2 { margin-top: var(--space-3); }
+.operator__text { margin-top: var(--space-4); }
+.operator__text p { color: var(--color-text-muted); max-width: 60ch; }
+.operator__text p + p { margin-top: var(--space-3); }
+.operator__text .link-arrow { display: inline-flex; margin-top: var(--space-5); }
+@media (max-width: 767px) { .operator__logo { order: 1; } }
+@media (min-width: 768px) {
+  .operator { grid-template-columns: minmax(240px, 4fr) 7fr; gap: var(--space-7); }
+  .operator--no-logo { grid-template-columns: 1fr; }
+}
+
+/* ---- 3b. Other Marico businesses (secondary, compact) ---------------- */
+.group { margin-top: var(--space-7); }
+.group__title {
+  padding-top: var(--space-5); border-top: 1px solid var(--color-border);
+  font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-text-muted);
+}
+.group__list { display: grid; gap: var(--space-3); margin-top: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.venture {
+  display: flex; gap: var(--space-3); align-items: flex-start; height: 100%;
+  padding: var(--space-4); color: inherit; text-decoration: none;
+  background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  transition: border-color var(--dur-base) var(--ease), background var(--dur-base) var(--ease);
+}
+a.venture:hover { border-color: var(--color-accent); background: var(--color-surface); }
+.venture__logo {
+  flex-shrink: 0; display: grid; place-items: center; width: 56px; height: 56px;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden;
+}
+.venture__logo img { width: 44px; height: 44px; object-fit: contain; }
+.venture__initials {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  background: var(--color-dark); color: var(--color-accent);
+  font-family: var(--font-display); font-size: 1.375rem;
+}
+.venture__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.venture__category {
+  font-size: var(--fs-eyebrow); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-button); text-transform: uppercase; color: var(--color-accent-strong);
+}
+.venture__name { font-weight: var(--fw-semibold); color: var(--color-dark); }
+.venture__text { margin-top: var(--space-1); font-size: var(--fs-small); color: var(--color-text-muted); }
+.venture__link { display: inline-flex; align-items: center; gap: 4px; margin-top: var(--space-2); font-size: var(--fs-small); color: var(--color-accent-strong); }
+.venture__link .icon { width: 14px; height: 14px; }
+
+/* ---- 4. Our approach ---------------------------------------------------- */
+.values .feature h3 { font-size: var(--fs-h4); }
+
+/* ---- 5. How we choose our partners (navy) ------------------------------ */
+.checklist { display: grid; gap: 0 var(--space-6); border-top: 1px solid rgba(247, 245, 241, 0.16); }
+@media (min-width: 768px) { .checklist { grid-template-columns: repeat(2, 1fr); } }
+.checklist li {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding-block: var(--space-4); border-bottom: 1px solid rgba(247, 245, 241, 0.16);
+  color: var(--color-text-on-dark);
+}
+.checklist .icon { width: 22px; height: 22px; margin-top: 1px; color: var(--color-accent); }
+
+/* ---- 6. Company details ------------------------------------------------- */
+.company-card {
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-accent); border-radius: var(--radius-md);
+}
+.company-card__title { font-size: var(--fs-h3); }
+.company-card__list { display: grid; gap: var(--space-4) var(--space-6); margin-top: var(--space-5); }
+@media (min-width: 768px) { .company-card__list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .company-card__list { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+.company-card dt {
+  font-size: var(--fs-eyebrow); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-button); text-transform: uppercase; color: var(--color-text-muted);
+}
+.company-card dd { margin: var(--space-1) 0 0; font-weight: var(--fw-medium); color: var(--color-dark); }
