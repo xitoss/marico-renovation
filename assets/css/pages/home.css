@@ -143,8 +143,7 @@
   }
 }
 
-/* ---- 7. Why choose us --------------------------------------------------- */
-.why-grid .feature h3 { font-size: var(--fs-h4); }
+/* ---- 7. Why choose us: .why-grid styles live in components.css --------- */
 
 /* ---- 8. Testimonials ---------------------------------------------------- */
 .testimonials { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }

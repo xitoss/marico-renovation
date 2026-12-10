@@ -67,6 +67,18 @@ export function mailLink() {
   return has(company.email) ? `mailto:${company.email}` : "";
 }
 
+/** Credentials for the home trust bar and the About page:
+    SSM · CIDB grade · years in business · company.credentials. Empty values skipped. */
+export function credentialItems() {
+  const years = Number(company.yearFounded) ? new Date().getFullYear() - Number(company.yearFounded) : 0;
+  return [
+    has(company.regNo) && { label: "SSM Registered", value: company.regNo, icon: "file-text" },
+    has(company.cidbGrade) && { label: "CIDB Registered", value: `Grade ${company.cidbGrade}`, icon: "badge-check" },
+    years > 0 && { label: `Since ${company.yearFounded}`, value: `${years}+ years in business`, icon: "award" },
+    ...(company.credentials || []).filter((c) => has(c?.value)),
+  ].filter(Boolean);
+}
+
 /** Address as lines, skipping empty parts: ["line1", "line2", "47300 Petaling Jaya", "Selangor, Malaysia"] */
 export function addressLines(a = company.address || {}) {
   return [

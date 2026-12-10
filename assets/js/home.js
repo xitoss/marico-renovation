@@ -6,7 +6,7 @@
 import { company, home, process, whyChooseUs, testimonials } from "../../data/company_data.js";
 import { pillars } from "../../data/services.js";
 import { liveProjects } from "./projects.js";
-import { el, icon, url, has, initReveal } from "./utils.js";
+import { el, icon, url, has, initReveal, credentialItems } from "./utils.js";
 import { projectCard } from "./project-card.js";
 
 const $ = (id) => document.getElementById(id);
@@ -23,13 +23,7 @@ function renderHero() {
 
 /* ---- 2. Trust bar ------------------------------------------------------- */
 function renderTrust() {
-  const years = Number(company.yearFounded) ? new Date().getFullYear() - Number(company.yearFounded) : 0;
-  const items = [
-    has(company.regNo) && { label: "SSM Registered", value: company.regNo, icon: "file-text" },
-    has(company.cidbGrade) && { label: "CIDB Registered", value: `Grade ${company.cidbGrade}`, icon: "badge-check" },
-    years > 0 && { label: `Since ${company.yearFounded}`, value: `${years}+ years in business`, icon: "award" },
-    ...(company.credentials || []).filter((c) => has(c?.value)),
-  ].filter(Boolean);
+  const items = credentialItems();
 
   if (!items.length) return removeSection("trust");
   $("trust-list").replaceChildren(...items.map((c) =>
