@@ -78,4 +78,4 @@
 
 /* ---- Map ---------------------------------------------------------------- */
 .map { line-height: 0; background: var(--color-border); }
-.map iframe { width: 100%; height: clamp(320px, 45vw, 480px); border: 0; filter: grayscale(0.35); }
+.map iframe { width: 100%; height: clamp(20rem, 45vw, 30rem); border: 0; filter: grayscale(0.35); }

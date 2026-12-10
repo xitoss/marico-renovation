@@ -6,6 +6,12 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+/* Very wide screens: raise the root size so type, spacing and the container
+   (all in rem) scale up together, instead of a small page floating in empty
+   space. Laptops (up to 1599px) keep the design exactly as drawn. */
+@media (min-width: 1600px) { html { font-size: 106.25%; } } /* 17px: container 1318px */
+@media (min-width: 1920px) { html { font-size: 112.5%; } }  /* 18px: container 1395px */
+@media (min-width: 2400px) { html { font-size: 125%; } }    /* 20px: container 1550px */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   min-height: 100vh;
@@ -85,7 +91,7 @@ p { text-wrap: pretty; }
 .section--dark .eyebrow { color: var(--color-accent); }
 .section--dark .lead, .section--dark .muted { color: var(--color-text-on-dark-muted); }
 
-.section-head { max-width: 720px; margin-bottom: var(--space-7); }
+.section-head { max-width: 45rem; margin-bottom: var(--space-7); }
 .section-head > * + * { margin-top: var(--space-3); }
 .section-head--center { margin-inline: auto; text-align: center; }
 .section-head--center .lead { margin-inline: auto; }

@@ -33,18 +33,48 @@
 .pillar, .service-card { scroll-margin-top: calc(var(--nav-height) + 88px); }
 
 /* ---- Pillar block ------------------------------------------------------- */
-.pillar + .pillar { margin-top: var(--space-8); }
+/* Separator only between VISIBLE pillars (filtered ones are [hidden]) */
+.pillar:not([hidden]) ~ .pillar:not([hidden]) { margin-top: var(--space-8); padding-top: var(--space-8); border-top: 1px solid var(--color-border); }
 .pillar[hidden] { display: none; }
-.pillar__head { display: flex; gap: var(--space-4); align-items: flex-start; margin-bottom: var(--space-5); max-width: 820px; }
+.pillar__head { display: flex; gap: var(--space-4); align-items: flex-start; margin-bottom: var(--space-5); max-width: 51.25rem; }
 .pillar__num {
   font-family: var(--font-display); font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); line-height: 1.1;
   color: var(--color-accent-strong); font-variant-numeric: lining-nums;
   padding-right: var(--space-4); border-right: 1px solid var(--color-border-strong);
 }
 .pillar__head .lead { margin-top: var(--space-2); }
+.pillar__count {
+  margin-top: var(--space-3); font-size: var(--fs-eyebrow); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-button); text-transform: uppercase; color: var(--color-text-muted);
+}
+.pillar__ask { display: inline-flex; margin-top: var(--space-4); }
+
+/* Desktop: pillar panel (left third, stays in view) + cards (right two-thirds, 2 per row).
+   2, 4 or 6 categories always fill the width: no empty column. */
+@media (min-width: 1024px) {
+  .pillar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-7); align-items: start; }
+  .pillar[hidden] { display: none; }
+  .pillar__head {
+    position: sticky; top: calc(var(--nav-height) + 96px);
+    flex-direction: column; gap: var(--space-3); margin-bottom: 0;
+  }
+  .pillar__num {
+    font-size: clamp(2.5rem, 2rem + 1.5vw, 3.5rem); line-height: 1;
+    padding: 0 0 var(--space-3); border-right: 0; border-bottom: 2px solid var(--color-accent); width: 100%;
+  }
+  .pillar__intro h2 { font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem); }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Odd number of categories: the last card spans the full row */
+  .service-grid--odd > :last-child { grid-column: 1 / -1; }
+}
 
 /* ---- Category cards ----------------------------------------------------- */
-.service-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+/* Phones: 1 per row · tablets: 2 per row · desktop: see the pillar layout above */
+.service-grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+@media (min-width: 700px) and (max-width: 1023px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-grid--odd > :last-child { grid-column: 1 / -1; }
+}
 .service-card {
   display: flex; flex-direction: column; overflow: hidden;
   background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);

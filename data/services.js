@@ -4,7 +4,9 @@
    contact form (project type dropdown), footer (pillar links).
 
    HOW TO EDIT
-   - Pillars are listed largest work first. Keep it that way.
+   - Pillars are listed largest work first. Keep it that way (landing page &
+     footer use this order). The Services page shows the featured pillars
+     first (in this order), then sorts the rest: most categories, then most services.
    - `id` values are used in links (services.html#commercial) and in ads:
      don't change an id once the site is live.
    - `featured: true` pillars (max 3) are shown as large cards on the landing page.

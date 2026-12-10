@@ -9,21 +9,27 @@
 
 **Goal:** a premium, corporate-style website that makes **developers, corporate clients, property owners and businesses** trust us enough to contact us about **large projects** (commercial fit-outs, construction, whole-building renovation, design & build).
 
+**Business model (repositioned):** Best 1 Malaysia is a building & renovation project **referral and consultancy service** operated by **Marico Business Services Sdn. Bhd.** (202501053357 (1654763-A)). Marico holds **no CIDB registration**: all works are carried out by independent, CIDB-registered **partner contractors**, who quote, contract directly with the client and give the warranty. We consult, match, help compare quotations and stay in touch until handover. Free for clients (partners pay a referral fee). Only post-renovation cleaning is delivered by Marico itself.
+
+> *"Your trusted partner for building and renovation projects. We match you with vetted, CIDB-registered contractors and stay with you from first consultation to handover. Free for clients."*
+
+**Wording rule:** never present us as the contractor: no "we build / renovate / install / manage / supervise", no workmanship warranty, no projects, years, sq ft or CIDB grade as ours (CIDB Act 1994 s.25, Consumer Protection Act 1999). Full wording table: `docs/CLAUDE_CODE_PROMPT_repositioning.md` (internal, not in git).
+
 **Positioning rule:** we accept projects of every size, but the website **leads with large projects**. Small services (handyman, aircon servicing, cleaning) are listed, but never on the hero or first screen.
 
 **What "premium" means on this site:**
 
 | Do | Don't |
 |---|---|
-| Large, high-quality photos of **our own completed projects** | Generic clip-art icons, cartoon illustrations, obvious stock photos |
+| Large, high-quality photos (partner projects only with written permission; stock only to illustrate a type of work) | Generic clip-art icons, cartoon illustrations, other companies' work shown as ours |
 | Generous white space, few elements per screen | Crowded sections, many colours, flashing banners |
 | 2 typefaces, 1 accent colour, used consistently | Many fonts, gradients everywhere, rainbow buttons |
-| Real numbers (projects delivered, years, sq ft) | Vague claims ("best in Malaysia", "No. 1") |
+| Real numbers about our service (partners in network, consultations) | Vague claims ("best in Malaysia", "No. 1"), contractor stats (projects, years, sq ft) |
 | Subtle motion (fade-in on scroll, image hover zoom) | Heavy animation, auto-playing sliders with fast timing, popups |
-| A clear next step on every page (**Request a Proposal**) | Several competing call-to-action buttons |
+| A clear next step on every page (**Get a Free Consultation**) | Several competing call-to-action buttons |
 
-**Primary call to action:** `Request a Proposal` (form + WhatsApp).
-**Secondary call to action:** `View Our Projects`.
+**Primary call to action:** `Get a Free Consultation` (contact page: form sent via WhatsApp, or call).
+**Secondary call to action:** `How It Works` (landing page section).
 
 ---
 
@@ -51,8 +57,10 @@
 ├── coming-soon.html           # The old holding page (kept for reference / reuse)
 ├── about.html
 ├── services.html
-├── projects.html              # "Our Projects" portfolio (most important page for big clients)
+├── projects.html              # "Partner Projects" (projects by partner contractors, with permission)
 ├── contact.html
+├── terms.html                 # Terms of Use (referral model, DRAFT until legal review)
+├── privacy.html               # Privacy Notice, PDPA 2010 (DRAFT; BM version needed)
 ├── 404.html                   # Custom "page not found" (root-relative paths: served for any missing URL)
 ├── template.html              # Starting point for every new page (noindex)
 ├── CNAME                      # Custom domain for GitHub Pages (best1malaysia.com)
@@ -75,8 +83,11 @@
 │   │   ├── home.js            # Fills the landing page sections from data
 │   │   ├── project-card.js    # Project card + photo placeholder (landing + projects)
 │   │   ├── render-services.js # Builds services page from data
-│   │   ├── render-projects.js # Builds "Our Projects" page from data/project_data.js
-│   │   └── contact-form.js
+│   │   ├── projects.js        # Which projects are shown (published, permission, not demo)
+│   │   ├── render-projects.js # Builds "Partner Projects" page from data/project_data.js
+│   │   ├── about.js           # Fills the About page from data
+│   │   ├── contact.js         # Consultation form (sent via WhatsApp), contact persons, map
+│   │   └── legal.js           # Fills company details into Terms & Privacy
 │   └── media/
 │       ├── brand/             # Logo family (SVG + PNG + WebP), favicon/ set, og-image.jpg
 │       ├── projects/          # One folder per project: /projects/<project-id>/
@@ -109,7 +120,7 @@ Everything about the company, typed once. Values marked `// DEMO` are placeholde
 | `whyChooseUs` | 4 points (title, text, icon) | Landing + About |
 | `testimonials` | quote, name, role, company, optional project id, `published` | Landing |
 | `enquiry` | form endpoint / key, success & error messages, `budgetRanges[]`, `timelines[]`, PDPA `privacyNotice` | Contact form |
-| `analytics` | GA4 measurement ID, Meta Pixel ID | All pages (M10) |
+| `analytics` | GA4 measurement ID, Meta Pixel ID | All pages (M11) |
 
 ### 3.2 `data/services.js` — structure
 
@@ -209,19 +220,18 @@ Every page has: shared nav, shared footer, a page hero, one clear call to action
 
 ### 5.1 Landing page (`index.html`)
 
-Sections, in this order:
+Sections, in this order (referral model, M10):
 
-1. **Hero:** full-width photo or short muted video of our best project. Headline (e.g. *"Building & Renovation for Projects That Matter"*), one-line sub-headline, buttons: `Request a Proposal` (primary) + `View Our Projects` (secondary).
-2. **Trust bar:** SSM registration, CIDB grade, years in business, insurance, and client/partner logos (only with permission).
-3. **Key numbers:** 3–4 animated counters from `company.stats` (projects completed, years of experience, sq ft delivered, team size). Hide any stat that is still `null`.
-   > *Replaces "charts" from the first draft: on a corporate site, big numbers read as premium; charts read as a dashboard.*
-4. **What we do:** the 3 featured pillars as large image cards, then a "View all services" link.
-5. **Featured projects:** 3–6 projects from `project_data.js` where `featured: true`.
-6. **How we work:** the project process as a 6-step horizontal timeline (stacked vertically on mobile):
-   `Enquiry → Site Visit & Assessment → Design & Proposal → Contract & Schedule → Execution with Progress Updates → Handover & Warranty`
-7. **Why choose us:** 4 points, each with a short proof (e.g. *"Dedicated project manager on every job"*, *"Fixed written quotation, no hidden costs"*, *"Weekly progress reports with photos"*, *"Workmanship warranty"*). Use only what we can actually deliver.
-8. **Testimonials:** 2–3 real client quotes with name/company (with permission).
-9. **Closing call to action band:** *"Planning a project? Let's talk."* + `Request a Proposal`.
+1. **Hero:** animated line drawing (plan → build → handover) or a photo. Headline *"Build and renovate with confidence."*, sub-headline *"We match you with vetted, CIDB-registered contractors … Free for clients."*, buttons `Get a Free Consultation` + `How It Works`.
+2. **Trust bar:** Operated by Marico Business Services Sdn. Bhd. · CIDB-registered partner contractors only · Free consultation & matching · One point of contact (`company.credentials`). Never a CIDB grade or years as ours.
+3. **How it works:** 5 steps (`process`), horizontal on desktop, vertical on mobile: Tell us about your project → We shortlist the right contractors → Site visit & quotations → You choose and sign directly → We stay in touch to handover.
+4. **Why clients use Best 1 Malaysia:** 4 cards (`whyChooseUs`): vetted partners, free for clients, better comparisons, one point of contact.
+5. **Partner photo band:** full-bleed stock photo (illustration only) + "Every project is delivered by an independent, CIDB-registered partner contractor…".
+6. **What we can help with:** the 3 featured pillars as large image cards, intro *"Projects we help you plan and deliver through our partner network."*, then "View all services".
+7. **Partner projects:** featured projects with `permission_confirmed: true`, caption *"Delivered by Best 1 Malaysia partner contractors."* None = hidden.
+8. **Key numbers:** stats about our service only (partners in network, consultations, areas). All `null` = hidden.
+9. **Testimonials:** real quotes about our service, with permission. None = hidden.
+10. **Closing call to action band:** *"Planning a project? Talk to us first. It's free."* + `Get a Free Consultation`.
 
 ### 5.2 About Us (`about.html`)
 
@@ -247,6 +257,7 @@ Contact persons (name, role, photo, phone, WhatsApp, email) live in `contactPers
 - Repositioned (M7): one line under the hero: *"All building and renovation works are carried out by independent, CIDB-registered partner contractors."* Pillar summaries use referral wording ("by our partner contractors", "find the right contractor for …"). WhatsApp messages ask for a free consultation.
 - Cleaning (`deliveredBy: "Marico"`) is the only category Marico delivers itself: its button asks for a quote instead of a consultation (no badge shown).
 - A category can also be linked directly: `services.html#plumbing` opens its pillar and scrolls to the card.
+- Pillar order on this page (filter + sections): the 3 featured pillars first, in `services.js` order; then the rest sorted by most categories, then most services (M10). Landing page and footer keep the `services.js` order.
 
 ### 5.4 Partner Projects (`projects.html`)
 
@@ -272,12 +283,20 @@ Big clients judge us on past work before anything else. This page is essential.
 - Google Maps embed.
 - Short privacy notice (PDPA 2010): what we collect and why, and that we never sell data.
 
-### 5.6 Shared components
+### 5.6 Terms (`terms.html`) & Privacy (`privacy.html`)
+
+- Plain, readable pages with a contents list; company details filled from `company_data.js` (`legal.js`).
+- **Terms:** who we are · what our service is and is not (we refer and coordinate; not a party to the client–contractor contract; contractors are independent; quotations, works and warranties are the contractor's) · partner contractors · fees (*"…may receive a fee from partner contractors for introductions. Our consultation and matching service is free for clients."*) · your part · website content · limitation of liability · changes · governing law (Malaysia) · contact.
+- **Privacy (PDPA 2010):** what we collect (form/WhatsApp/calls) and why · shared only with selected partner contractors (with consent) and service providers · never sold · kept up to 2 years after last contact · security · rights (access, correction, withdraw consent) · cookies & third-party content · contact.
+- Both carry `<!-- DRAFT: to be reviewed by company secretary / lawyer before launch -->`. Before launch: legal review and a **Bahasa Malaysia** version of the Privacy Notice (PDPA s.7(3)).
+- Linked from the footer of every page and from the contact form's consent checkbox.
+
+### 5.7 Shared components
 
 Built by `assets/js/main.js` from `company_data.js` and `services.js`. A page only needs the placeholders `<header id="site-header">`, `<footer id="site-footer">` and optionally `<section data-cta-band>` (see `template.html`). Add `data-header="solid"` to `<body>` on pages without a dark hero.
 
-- **Nav:** logo left, links right (Home · About · Services · Projects · Contact) + `Request a Proposal` button. Turns solid on scroll. Hamburger menu on mobile (no sidebar needed).
-- **Footer:** logo, short company line, quick links, services pillars, contact details, social icons, `© <year> <legalName> (<regNo>)`.
+- **Nav:** white bar with the full-colour Best 1 logo, links right (Home · About · Services · Projects · Contact) + primary button. Soft shadow after scrolling. Hamburger menu on mobile (white panel, no sidebar).
+- **Footer:** white logo, short company line, quick links, services pillars, contact details, social icons, then an **"Operated by Marico Business Services Sdn. Bhd."** band (Marico logo + `company.operatorNote` disclosure), then `© <year> <legalName> · SSM <regNo>`.
 - **Floating WhatsApp button:** all pages, bottom-right, does not cover content on mobile.
 
 ---
@@ -360,7 +379,8 @@ Each milestone has a branch, a deliverable and a **Definition of Done (DoD)**. A
 | **M7** | Services page | Data-driven page with pillar filter + WhatsApp per category | Filter + URL hash work; every category's WhatsApp link opens with the right text |
 | **M8** | Projects page | Move the M2 Our Projects page into the M4 shell; add real projects as they arrive | All projects display; gallery works on mobile |
 | **M9** | Contact Us page | Consultation form sent via WhatsApp, contact persons, map, details, privacy notice | A test request opens WhatsApp with all details filled in |
-| **M10** | SEO, analytics & launch QA | Meta/OG tags, JSON-LD, sitemap, robots, GA4 + Meta Pixel, Lighthouse checks, cross-browser test | Lighthouse ≥ 90 on every page; Search Console verified; site announced on Facebook |
+| **M10** | Final touch & revision | Revision pass over the whole site: apply the referral-model wording to pages built before M6 (landing page, header, footer, 404), footer operator disclosure + Terms & Privacy pages, resolve every `CONFIRM WITH OWNER` item, consistent wording and visuals across pages, owner's review notes | Wording audit finds no claim that we are the contractor; every page has the footer disclosure and Terms/Privacy links; all 4 test widths checked; owner signs off |
+| **M11** | SEO, analytics & launch QA | Meta/OG tags, JSON-LD, sitemap, robots, GA4 + Meta Pixel, Lighthouse checks, cross-browser test | Lighthouse ≥ 90 on every page; Search Console verified; site announced on Facebook |
 
 ### Suggested schedule (fits the 15-day business plan, website days 8–15)
 
@@ -375,7 +395,7 @@ M0–M3 can start earlier, in parallel with collecting project photos (business 
 | 12 | M6, M7 |
 | 13 | M8 |
 | 14 | M9 |
-| 15 | M10 → launch |
+| 15 | M10, M11 → launch |
 
 ---
 

@@ -53,23 +53,25 @@
   --ls-eyebrow: 0.18em;
   --ls-button:  0.1em;
 
-  /* ---- Spacing (8px scale) -------------------------------------------- */
-  --space-1:  4px;
-  --space-2:  8px;
-  --space-3:  16px;
-  --space-4:  24px;
-  --space-5:  32px;
-  --space-6:  48px;
-  --space-7:  64px;
-  --space-8:  96px;
-  --space-9:  128px;
+  /* ---- Spacing (8px scale, in rem so it grows with the root size) ------
+     Values in px at the default 16px root. On very wide screens base.css
+     raises the root size, and the whole layout scales up in proportion. */
+  --space-1:  0.25rem;  /*   4px */
+  --space-2:  0.5rem;   /*   8px */
+  --space-3:  1rem;     /*  16px */
+  --space-4:  1.5rem;   /*  24px */
+  --space-5:  2rem;     /*  32px */
+  --space-6:  3rem;     /*  48px */
+  --space-7:  4rem;     /*  64px */
+  --space-8:  6rem;     /*  96px */
+  --space-9:  8rem;     /* 128px */
 
-  --section-pad: clamp(64px, 8vw, 128px);
+  --section-pad: clamp(4rem, 8vw, 8rem);
 
   /* ---- Layout ---------------------------------------------------------- */
-  --container-max: 1240px;
-  --container-pad: clamp(20px, 4vw, 40px);
-  --nav-height:    80px;
+  --container-max: 77.5rem;                      /* 1240px */
+  --container-pad: clamp(1.25rem, 4vw, 2.5rem);  /* 20–40px */
+  --nav-height:    5rem;                         /*   80px */
 
   /* ---- Shape & elevation ---------------------------------------------- */
   --radius-sm: 2px;   /* buttons, inputs */
@@ -81,7 +83,7 @@
   --shadow-lg: 0 20px 48px rgba(15, 27, 45, 0.14);
 
   /* ---- Components ------------------------------------------------------ */
-  --control-height: 52px;  /* every button and input */
+  --control-height: 3.25rem;  /* 52px: every button and input */
   --focus-ring: 0 0 0 3px var(--color-surface), 0 0 0 5px var(--color-accent-strong);
 
   /* ---- Motion ---------------------------------------------------------- */

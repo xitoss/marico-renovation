@@ -14,7 +14,16 @@ const list = $("services-list");
 const filterBar = $("services-filter");
 function $(id) { return document.getElementById(id); }
 
-const visible = pillars.filter((p) => p && has(p.id) && has(p.title) && asList(p.categories).length);
+// Order: the featured pillars first (large projects lead), in services.js order;
+// then the rest, fullest first: most categories, then most services in total.
+// Only this page: the landing page and footer keep the order in services.js.
+const countServices = (p) => asList(p.categories).reduce((n, c) => n + asList(c?.services).length, 0);
+const visible = pillars
+  .filter((p) => p && has(p.id) && has(p.title) && asList(p.categories).length)
+  .map((p, i) => ({ p, i, featured: p.featured ? 1 : 0, cats: asList(p.categories).length, items: countServices(p) }))
+  .sort((a, b) => b.featured - a.featured
+    || (a.featured ? a.i - b.i : b.cats - a.cats || b.items - a.items || a.i - b.i))
+  .map(({ p }) => p);
 
 /* ---- One category card -------------------------------------------------- */
 /* WhatsApp message: names the services the visitor ticked, e.g.
@@ -76,14 +85,23 @@ function categoryCard(c) {
 }
 
 /* ---- One pillar block --------------------------------------------------- */
+/* Desktop: pillar panel on the left (stays in view), its cards on the right */
 function pillarBlock(p, index) {
+  const categories = asList(p.categories).filter((c) => c && has(c.title));
+  const total = countServices(p);
+  const wa = whatsappLink(`Hi Best 1 Malaysia, I'd like a free consultation about ${p.title}.`);
   return el("section", { class: "pillar", id: `pillar-${p.id}`, "data-pillar": p.id, "aria-labelledby": `pillar-${p.id}-title` },
     el("div", { class: "pillar__head reveal" },
       el("span", { class: "pillar__num", "aria-hidden": "true", text: String(index + 1).padStart(2, "0") }),
-      el("div", {},
+      el("div", { class: "pillar__intro" },
         el("h2", { id: `pillar-${p.id}-title`, text: p.title }),
-        has(p.summary) && el("p", { class: "lead", text: p.summary }))),
-    el("ul", { class: "service-grid", role: "list" }, asList(p.categories).filter((c) => c && has(c.title)).map(categoryCard)));
+        has(p.summary) && el("p", { class: "lead", text: p.summary }),
+        el("p", { class: "pillar__count", text:
+          `${categories.length} ${categories.length === 1 ? "specialist area" : "specialist areas"} · ${total} ${total === 1 ? "service" : "services"}` }),
+        wa && el("a", { class: "link-arrow pillar__ask", href: wa, target: "_blank", rel: "noopener" },
+          "Ask about this", icon("arrow-right"),
+          el("span", { class: "visually-hidden", text: ` (${p.title}, WhatsApp, opens in a new tab)` })))),
+    el("ul", { class: `service-grid${categories.length % 2 ? " service-grid--odd" : ""}`, role: "list" }, categories.map(categoryCard)));
 }
 
 /* ---- Filter ------------------------------------------------------------- */

@@ -1,7 +1,7 @@
 # Design System
 
 > Output of **M1**. The values here and in `assets/css/tokens.css` must always match.
-> Live test page: `styleguide.html` (not linked from the site, `noindex`).
+> The M1 test page (`styleguide.html`) was removed in M10: the live pages now show every component.
 
 ---
 
@@ -71,7 +71,7 @@
 | Button | Inter | 600, uppercase, 0.1em | 14 px | — |
 
 - Serif for H1–H2 (and display numbers, with `lining-nums`) only. Everything else is Inter.
-- Loaded from Google Fonts with `display=swap`, weights 500/600 (Cormorant) and 400/500/600 (Inter). Preconnect on every page; preload the main file in M10 if Lighthouse asks.
+- Loaded from Google Fonts with `display=swap`, weights 500/600 (Cormorant) and 400/500/600 (Inter). Preconnect on every page; preload the main file in M11 if Lighthouse asks.
 - One `<h1>` per page.
 - Max line length for paragraphs: ~60–70 characters.
 
@@ -82,6 +82,7 @@
 - **8 px scale:** 4 · 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128 (`--space-1` … `--space-9`).
 - **Section padding:** `--section-pad` = fluid 64 → 128 px.
 - **Container:** max 1240 px content, side padding 20 → 40 px.
+- **Wide screens:** spacing, container and layout widths are in `rem` (px values above are at the default 16 px root). `base.css` raises the root size to 17 px at ≥1600 px, 18 px at ≥1920 px and 20 px at ≥2400 px, so the whole design scales up rather than leaving empty margins. Breakpoints stay in px. Write new sizes in `rem`; small fixed details (icons, borders) may stay in px.
 - **Grids:** `.grid--2` / `--3` / `--4` use `auto-fit` with min column widths (420 / 300 / 240 px), so they collapse naturally on smaller screens.
 - **Nav height:** 80 px (used for anchor scroll offset).
 - **Breakpoints to test:** 360, 768, 1024, 1440 px.
@@ -196,4 +197,3 @@ Source artwork: `assets/media/brand/logo.png` (2048 px, as supplied). All other 
 | `assets/css/base.css` | Reset, typography, layout helpers, reveal animation |
 | `assets/css/components.css` | Buttons, cards, features, stats, filter, forms, alerts |
 | `assets/css/pages/*.css` | Page-specific styles |
-| `styleguide.html` | Test page with every component |
