@@ -5,7 +5,7 @@
 
 import { company, home, process, whyChooseUs, testimonials } from "../../data/company_data.js";
 import { pillars } from "../../data/services.js";
-import { projects } from "../../data/project_data.js";
+import { liveProjects } from "./projects.js";
 import { el, icon, url, has, initReveal } from "./utils.js";
 import { projectCard } from "./project-card.js";
 
@@ -120,7 +120,7 @@ function renderPillars() {
 
 /* ---- 5. Featured projects ---------------------------------------------- */
 function renderProjects() {
-  const list = projects.filter((p) => p && p.published !== false && p.featured && has(p.id) && has(p.name)).slice(0, 6);
+  const list = liveProjects.filter((p) => p.featured).slice(0, 6);
   if (!list.length) return removeSection("featured-projects");
   $("featured-list").replaceChildren(...list.map((p) => {
     const card = projectCard(p, url(`projects.html#${p.id}`));
@@ -154,7 +154,7 @@ function renderWhy() {
 function renderTestimonials() {
   const list = (testimonials || []).filter((t) => t && t.published !== false && has(t.quote));
   if (!list.length) return removeSection("testimonials");
-  const known = new Set(projects.filter((p) => p.published !== false).map((p) => p.id));
+  const known = new Set(liveProjects.map((p) => p.id));
   $("testimonial-list").replaceChildren(...list.slice(0, 3).map((t) =>
     el("figure", { class: "quote-card reveal" },
       el("blockquote", {}, el("p", { text: t.quote })),

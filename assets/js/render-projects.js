@@ -3,12 +3,13 @@
    data/project_data.js. Nothing about individual projects is written in HTML.
    ========================================================================== */
 
-import { projects, projectCategories } from "../../data/project_data.js";
-import { el, icon, has, asList } from "./utils.js";
+import { projectCategories } from "../../data/project_data.js";
+import { el, icon, url, has, asList } from "./utils.js";
+import { liveProjects } from "./projects.js";
 import { placeholder, projectCard as card } from "./project-card.js";
 
 /* ---- Data --------------------------------------------------------------- */
-const visible = projects.filter((p) => p && p.published !== false && has(p.id) && has(p.name));
+const visible = liveProjects;   // real, published projects only (see projects.js)
 const byId = new Map(visible.map((p) => [p.id, p]));
 
 /* ---- Grid --------------------------------------------------------------- */
@@ -186,11 +187,8 @@ window.addEventListener("hashchange", syncWithHash);
 
 /* ---- Start -------------------------------------------------------------- */
 if (visible.length === 0) {
-  document.getElementById("projects-list").replaceChildren(
-    el("div", { class: "projects-empty" },
-      el("h3", { text: "Our portfolio is being updated" }),
-      el("p", { text: "New projects will appear here soon. Ask us for examples of our recent work." }),
-    ));
+  // No real projects yet: never show an empty page.
+  location.replace(url("index.html"));
 } else {
   renderFilter();
   renderGrid();

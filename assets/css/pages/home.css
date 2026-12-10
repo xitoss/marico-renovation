@@ -1,7 +1,8 @@
 /* ==========================================================================
    Landing page (index.html)
    Section order & backgrounds:
-   hero (navy) → trust bar (white) → numbers → what we do (white) →
+   hero (navy) → trust bar (white) → on-site photo (navy) → numbers →
+   what we do (white) →
    featured projects → how we work (navy) → why us → testimonials (white) →
    CTA band → footer
    ========================================================================== */
@@ -252,4 +253,48 @@
   .hero-illustration { max-width: 320px; }
   .hero .container { gap: var(--space-4); }
   .hero { padding-top: calc(var(--nav-height) + var(--space-4)); }
+}
+
+/* ==========================================================================
+   2b. On site — full-bleed photo after the trust bar.
+   The hero drawing shows the plan; this shows it being built.
+   Desktop: text over the photo (navy fade from the left).
+   Mobile: photo on top, text below on navy.
+   ========================================================================== */
+.on-site {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--color-dark); color: var(--color-text-on-dark);
+}
+.on-site__media { overflow: hidden; }
+.on-site__media img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 60% 72%;
+  transform: scale(1.08); transition: transform 2.4s var(--ease);
+}
+.on-site:has(.is-visible) .on-site__media img { transform: scale(1); }
+.on-site .eyebrow { color: var(--color-accent); }
+.on-site h2 { margin-top: var(--space-3); color: var(--color-text-on-dark); }
+.on-site .lead { margin-top: var(--space-4); color: var(--color-text-on-dark-muted); }
+.on-site__content { max-width: 34rem; }
+.on-site__content::before {
+  content: ""; display: block; width: 48px; height: 2px; margin-bottom: var(--space-4);
+  background: var(--color-accent);
+}
+
+@media (max-width: 767px) {
+  .on-site__media { aspect-ratio: 4 / 3; }
+  .on-site .container { padding-block: var(--space-6) var(--space-7); }
+}
+@media (min-width: 768px) {
+  .on-site { display: flex; align-items: flex-end; min-height: clamp(520px, 78vh, 760px); }
+  .on-site__media { position: absolute; inset: 0; z-index: -1; }
+  .on-site__media::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(15, 27, 45, 0.92) 0%, rgba(15, 27, 45, 0.7) 38%, rgba(15, 27, 45, 0.1) 72%, transparent 100%),
+      linear-gradient(0deg, rgba(15, 27, 45, 0.55) 0%, transparent 45%);
+  }
+  .on-site .container { width: 100%; padding-block: var(--space-8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .on-site__media img { transform: none; transition: none; }
 }
