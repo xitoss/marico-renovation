@@ -1,9 +1,10 @@
 /* ==========================================================================
    Project card + photo placeholder — shared by the landing page
-   (featured projects) and the Our Projects page.
+   (featured projects) and the Partner Projects page.
    ========================================================================== */
 
 import { el, icon, url, has } from "./utils.js";
+import { deliveredBy } from "./projects.js";
 
 /** Navy panel with the B1 mark, used wherever a photo is missing. */
 export function placeholder(label) {
@@ -30,6 +31,7 @@ export function projectCard(p, href = `#${p.id}`) {
         el("h3", { text: p.name }),
         meta && el("p", { class: "card__meta", text: meta }),
         has(p.short_desc) && el("p", { class: "desc", text: p.short_desc }),
+        el("p", { class: "project-card__partner", text: deliveredBy(p) }),
         el("span", { class: "link-arrow" }, "View project", icon("arrow-right")),
       ),
     ),

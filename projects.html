@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our Projects | Best 1 Malaysia — Building &amp; Renovation Contractor</title>
-  <meta name="description" content="Selected commercial, construction and residential projects delivered by Best 1 Malaysia: office fit-outs, new builds and whole-building renovation.">
+  <title>Partner Projects | Renovation &amp; Construction Consultancy | Best 1 Malaysia</title>
+  <meta name="description" content="Commercial, construction and residential projects delivered by Best 1 Malaysia's vetted, CIDB-registered partner contractors. Get a free consultation for yours.">
   <!-- Remove noindex at launch (M10) -->
   <meta name="robots" content="noindex">
 
@@ -15,10 +15,13 @@
   <meta name="theme-color" content="#0F1B2D">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Our Projects | Best 1 Malaysia">
-  <meta property="og:description" content="Selected commercial, construction and residential projects delivered by Best 1 Malaysia.">
-  <meta property="og:image" content="https://best1malaysia.com/assets/media/brand/og-image.jpg">
+  <meta property="og:site_name" content="Best 1 Malaysia">
+  <meta property="og:title" content="Partner Projects | Best 1 Malaysia">
+  <meta property="og:description" content="Projects delivered by Best 1 Malaysia's vetted, CIDB-registered partner contractors.">
   <meta property="og:url" content="https://best1malaysia.com/projects.html">
+  <meta property="og:image" content="https://best1malaysia.com/assets/media/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,12 +44,14 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Our Projects</span>
-        <h1>Work we're proud to put our name on</h1>
-        <p class="lead">Commercial fit-outs, new builds and whole-building renovations, each delivered with a dedicated project manager from site visit to handover.</p>
+        <span class="eyebrow">Partner Projects</span>
+        <h1>Projects by our partner contractors</h1>
+        <p class="lead">Commercial fit-outs, new builds and renovations delivered by vetted, CIDB-registered contractors we introduced to their clients. Each one is shown with the contractor's permission.</p>
       </div>
     </section>
 
+    <!-- Only projects with permission_confirmed: true are shown (see projects.js).
+         No such project = this page sends visitors to the home page. -->
     <section class="section" aria-label="Project list">
       <div class="container" id="projects-list">
         <div class="projects-toolbar">
@@ -54,11 +59,11 @@
           <p class="projects-count" id="projects-count" aria-live="polite"></p>
         </div>
         <ul class="grid grid--3" id="projects-grid" role="list"></ul>
-        <noscript><p>Please enable JavaScript to see our projects.</p></noscript>
+        <noscript><p>Please enable JavaScript to see our partner projects.</p></noscript>
       </div>
     </section>
 
-    <section data-cta-band data-title="Have a project like these in mind?"></section>
+    <section data-cta-band data-title="Have a project like these in mind? Talk to us first. It's free." data-text="We'll match you with the right CIDB-registered partner contractors for your project."></section>
   </main>
 
   <footer id="site-footer"></footer>

@@ -8,6 +8,6 @@
 - [x] M5 — Landing page
 - [x] M6 — About Us page (repositioned)
 - [x] M7 — Services page
-- [ ] M8 — Projects page
+- [x] M8 — Projects page
 - [ ] M9 — Contact Us page
 - [ ] M10 — SEO, analytics & launch QA

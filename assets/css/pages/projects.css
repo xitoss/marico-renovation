@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Our Projects page (projects.html)
+   Partner Projects page (projects.html)
    ========================================================================== */
 
 /* ---- Toolbar: filter + count ------------------------------------------- */
@@ -12,7 +12,6 @@
 /* auto-fill (not auto-fit) so 1–2 projects keep normal card width */
 #projects-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 
-/* ---- Empty state -------------------------------------------------------- */
 
 /* ---- Detail view (dialog) ---------------------------------------------- */
 .project-dialog {
@@ -31,7 +30,8 @@
 .project-dialog[open] { display: flex; flex-direction: column; animation: dialog-in var(--dur-base) var(--ease); }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(16px); } }
 
-.dialog-scroll { overflow-y: auto; overscroll-behavior: contain; }
+/* flex: 1 + min-height: 0 let the content scroll inside the dialog */
+.dialog-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 
 .dialog-close {
   position: absolute; top: var(--space-3); right: var(--space-3); z-index: 3;
@@ -74,6 +74,7 @@
 .dialog-body { display: grid; gap: var(--space-6); padding: clamp(24px, 4vw, 48px); }
 @media (min-width: 900px) { .dialog-body { grid-template-columns: 1fr 300px; } }
 .dialog-body h2 { margin-top: var(--space-2); }
+.dialog-body .story .story__partner { font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--color-accent-strong); }
 .dialog-body .story > * + * { margin-top: var(--space-3); }
 .dialog-body .story p { color: var(--color-text-muted); }
 
@@ -104,7 +105,8 @@
 body.dialog-open { overflow: hidden; }
 
 @media (max-width: 600px) {
-  .project-dialog { width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; }
+  .project-dialog { width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; border-radius: 0; }
+  .dialog-close { top: max(var(--space-3), env(safe-area-inset-top)); }
   .gallery__stage { aspect-ratio: 4 / 3; }
   .gallery__nav { width: 40px; height: 40px; }
   .dialog-cta .btn { width: 100%; }
