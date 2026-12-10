@@ -334,7 +334,13 @@ export const enquiry = {
 };
 
 /* --------------------------------------------------------------------------
-   12. ANALYTICS — IDs are public by design (set up in M11). "" = off.
+   12. ANALYTICS — IDs are public by design. "" = off (nothing is loaded).
+   Loaded by assets/js/seo.js, only on the live site (never on local previews).
+   The Privacy page's cookies section updates itself to match.
+   GA4:  analytics.google.com → Admin → Data streams → Web → "Measurement ID"
+   Meta: business.facebook.com → Events Manager → Data sources → Pixel ID
+   Leads are recorded when someone taps WhatsApp / call / email or sends the
+   enquiry form (GA4 event "generate_lead", Meta event "Contact").
    -------------------------------------------------------------------------- */
 export const analytics = {
   ga4MeasurementId: "",                                  // e.g. "G-XXXXXXXXXX"

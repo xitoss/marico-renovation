@@ -1,2 +1,8 @@
+# Best 1 Malaysia: https://best1malaysia.com
+# Every public page may be crawled. Pages that must stay out of Google
+# (404, coming-soon, template, projects until real projects exist) carry
+# <meta name="robots" content="noindex"> instead, so Google can read that tag.
 User-agent: *
 Allow: /
+
+Sitemap: https://best1malaysia.com/sitemap.xml

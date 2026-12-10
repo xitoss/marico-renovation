@@ -10,5 +10,6 @@
 - [x] M7 — Services page
 - [x] M8 — Projects page
 - [x] M9 — Contact Us page
-- [ ] M10 — Final touch & revision
+- [x] M10 — Final touch & revision
 - [ ] M11 — SEO, analytics & launch QA
+- [ ] M12 — Service pages, Bahasa Malaysia & reviews

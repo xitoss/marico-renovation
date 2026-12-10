@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every public, indexable page. Update <lastmod> when a page's content changes.
+     Add projects.html here (and remove its noindex) once real projects are published. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://best1malaysia.com/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://best1malaysia.com/services.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://best1malaysia.com/about.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://best1malaysia.com/contact.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://best1malaysia.com/terms.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://best1malaysia.com/privacy.html</loc><lastmod>2026-12-10</lastmod></url>
+</urlset>
