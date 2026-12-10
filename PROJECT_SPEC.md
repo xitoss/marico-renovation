@@ -266,7 +266,9 @@ Big clients judge us on past work before anything else. This page is essential.
 - **Request a Proposal form** with fields: name*, company, phone*, email*, project type (dropdown = pillars), project location, estimated budget range (dropdown), preferred timeline (dropdown), message, file attachment (optional, depends on form service), consent checkbox*.
 - Success and error messages shown on the page without a reload.
 - Contact details from `company_data.js`: phone, WhatsApp, email, office address, business hours.
-- Contact persons from `contactPersons`: photo (or initials), name, role, tap-to-call, WhatsApp and email links.
+- Contact persons from `contactPersons`: photo (or initials), name, role, tap-to-call, WhatsApp and email links. A person with no phone, WhatsApp or email is not shown.
+- Repositioned (M9): heading **"Get a Free Consultation"**. Required consent checkbox: *"I agree that Best 1 Malaysia (Marico Business Services Sdn. Bhd.) may share my project details with selected partner contractors so they can contact me about a quotation."* The privacy notice says the same. The office address is shown under Marico's registered name.
+- No email form service (owner's decision, M9): **"Send via WhatsApp"** opens WhatsApp to `company.whatsapp` with the form details filled in. Required: name + consent; phone and email are optional (WhatsApp already gives us the number). Visitors can also call or WhatsApp the contact persons directly.
 - Google Maps embed.
 - Short privacy notice (PDPA 2010): what we collect and why, and that we never sell data.
 
@@ -357,7 +359,7 @@ Each milestone has a branch, a deliverable and a **Definition of Done (DoD)**. A
 | **M6** | About Us page (repositioned) | Sections in 5.2, referral & consultancy wording | Same as above |
 | **M7** | Services page | Data-driven page with pillar filter + WhatsApp per category | Filter + URL hash work; every category's WhatsApp link opens with the right text |
 | **M8** | Projects page | Move the M2 Our Projects page into the M4 shell; add real projects as they arrive | All projects display; gallery works on mobile |
-| **M9** | Contact Us page | Proposal form connected to form service, map, details, privacy notice | A test submission arrives in the company inbox |
+| **M9** | Contact Us page | Consultation form sent via WhatsApp, contact persons, map, details, privacy notice | A test request opens WhatsApp with all details filled in |
 | **M10** | SEO, analytics & launch QA | Meta/OG tags, JSON-LD, sitemap, robots, GA4 + Meta Pixel, Lighthouse checks, cross-browser test | Lighthouse ≥ 90 on every page; Search Console verified; site announced on Facebook |
 
 ### Suggested schedule (fits the 15-day business plan, website days 8–15)
