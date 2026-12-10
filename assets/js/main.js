@@ -10,12 +10,13 @@
      data-header="solid"   header is navy from the start (pages without a dark hero)
    ========================================================================== */
 
-import { company, site } from "../../data/company_data.js";
+import { company, site, about } from "../../data/company_data.js";
 import { pillars } from "../../data/services.js";
 import { el, icon, url, has, whatsappLink, telLink, mailLink, addressLines, initReveal } from "./utils.js";
 import { hasProjects, isProjectsLink } from "./projects.js";
 
-const LOGO_WHITE = "assets/media/brand/logo-horizontal-mono-white.svg";
+const LOGO_COLOR = "assets/media/brand/logo-horizontal.svg";             // header (white bar)
+const LOGO_WHITE = "assets/media/brand/logo-horizontal-mono-white.svg";  // footer (navy)
 
 /* ---- Which nav link is the current page? -------------------------------- */
 function currentPage() {
@@ -57,7 +58,7 @@ function renderHeader(host) {
   host.replaceChildren(
     el("div", { class: "container site-header__inner" },
       el("a", { class: "site-header__logo", href: url("index.html"), "aria-label": `${company.brandName} home` },
-        el("img", { src: url(LOGO_WHITE), alt: company.brandName, width: 154, height: 60 })),
+        el("img", { src: url(LOGO_COLOR), alt: company.brandName, width: 152, height: 60 })),
       el("nav", { class: "site-nav", "aria-label": "Main" }, navLinks("site-nav__links")),
       el("a", { class: "btn btn--primary site-header__cta", href: url(site.primaryCta.href), text: site.primaryCta.label }),
       toggle,
@@ -96,11 +97,11 @@ function renderHeader(host) {
    <section data-cta-band data-title="…" data-text="…"></section>
    ========================================================================== */
 function renderCtaBand(host) {
-  const title = host.dataset.title || "Planning a project? Let's talk.";
-  const text = host.dataset.text || "Tell us about your project and we'll arrange a site visit and a written proposal.";
+  const title = host.dataset.title || "Planning a project? Talk to us first. It's free.";
+  const text = host.dataset.text || "Tell us about your project and we'll match you with the right CIDB-registered partner contractors.";
   const wa = whatsappLink();
   host.className = "section section--dark cta-band";
-  host.setAttribute("aria-label", "Request a proposal");
+  host.setAttribute("aria-label", "Get a free consultation");
   host.replaceChildren(
     el("div", { class: "container cta-band__inner" },
       el("div", {},
@@ -117,6 +118,22 @@ function renderCtaBand(host) {
    Footer
    ========================================================================== */
 const SOCIAL_LABELS = { facebook: "Facebook", instagram: "Instagram", linkedin: "LinkedIn", tiktok: "TikTok", youtube: "YouTube" };
+
+/* "Operated by Marico Business Services": logo + the brand's legal position */
+function operatorBlock() {
+  const op = about?.operator || {};
+  if (!has(company.operatorNote) && !has(op.name)) return null;
+  const logo = has(op.logo) && el("img", { src: url(op.logo), alt: `${op.name} logo`, width: 35, height: 60, loading: "lazy" });
+  return el("div", { class: "site-footer__operator" },
+    logo && (has(op.url)
+      ? el("a", { class: "site-footer__operator-logo", href: op.url, target: "_blank", rel: "noopener", "aria-label": `${op.name} website (opens in a new tab)` }, logo)
+      : el("span", { class: "site-footer__operator-logo" }, logo)),
+    el("div", {},
+      has(op.name) && el("p", { class: "site-footer__operator-name" },
+        el("span", { text: "Operated by " }),
+        has(op.url) ? el("a", { href: op.url, target: "_blank", rel: "noopener", text: op.name }) : op.name),
+      has(company.operatorNote) && el("p", { class: "site-footer__operator-note", text: company.operatorNote })));
+}
 
 function renderFooter(host) {
   const tel = telLink();
@@ -155,9 +172,12 @@ function renderFooter(host) {
               company.hours.map((h, i) => [i ? el("br") : null, `${h.days}: ${h.time}`]))),
           )),
       ),
+      operatorBlock(),
       el("div", { class: "site-footer__bottom" },
         el("p", { text: `© ${year} ${legal}` }),
-        has(company.cidbGrade) && el("p", { text: `CIDB Grade ${company.cidbGrade}` }),
+        (site.legalLinks || []).length > 0 && el("ul", { class: "site-footer__legal", role: "list" },
+          site.legalLinks.map((l) => el("li", {},
+            el("a", { href: url(l.href), "aria-current": isCurrent(l.href) ? "page" : null, text: l.label })))),
       ),
     ),
   );

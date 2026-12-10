@@ -123,9 +123,10 @@ function renderProjects() {
   }));
 }
 
-/* ---- 6. How we work ----------------------------------------------------- */
+/* ---- How it works ----------------------------------------------------- */
 function renderProcess() {
   if (!process?.length) return removeSection("how-we-work");
+  $("process-list").style.setProperty("--steps", process.length);
   $("process-list").replaceChildren(...process.map((s, i) =>
     el("li", { class: "process__step reveal" },
       el("span", { class: "process__marker", "aria-hidden": "true" }, icon(s.icon || "check")),

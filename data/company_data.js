@@ -20,16 +20,18 @@ export const company = {
   brandName:   "Best 1 Malaysia",
   legalName:   "Marico Business Services Sdn. Bhd.",   // exact name as on SSM certificate
   regNo:       "202501053357 (1654763-A)",               // DEMO: SSM registration number
-  tagline:     "Building & Renovation Contractor",
+  tagline:     "Building & Renovation Consultancy",
   // One or two sentences: used in the footer, Google results and social shares.
-  description: "Best 1 Malaysia is a building and renovation contractor delivering commercial fit-outs, construction and whole-building renovation across the Klang Valley.",
-  yearFounded: 2015,                                     // DEMO
+  description: "Best 1 Malaysia matches homeowners, businesses and property owners with vetted, CIDB-registered partner contractors for building and renovation projects across the Klang Valley. Free for clients.",
+
+  // Footer disclosure on every page (legal: we are not the contractor). Typed once here.
+  operatorNote: "Best 1 Malaysia is a building & renovation project referral and consultancy service operated by Marico Business Services Sdn. Bhd. (Company No. 202501053357 (1654763-A)). Construction and renovation works are carried out by independent CIDB-registered contractors, who contract directly with clients.",
 
   /* ------------------------------------------------------------------------
      2. CONTACT
      ------------------------------------------------------------------------ */
-  phone:        "+603 6211 5903",                       // DEMO: shown on the site, any readable format
-  phoneLink:    "+601124476789",                          // DEMO: same number, digits only with +60, for tap-to-call
+  phone:        "+603 6211 5903",                       // office line, shown on the site, any readable format
+  phoneLink:    "+60362115903",                          // SAME number, digits only with +60, for tap-to-call
   whatsapp:     "+601124476789",                           // DEMO: digits only, starting 60, no + or spaces (for wa.me links)
   whatsappText: "Hi Best 1 Malaysia, I'd like to discuss a project.",  // default pre-filled WhatsApp message
   email:        "sales@maricobusiness.com",            // DEMO: use the company domain, not Gmail
@@ -69,26 +71,27 @@ export const company = {
   },
 
   /* ------------------------------------------------------------------------
-     4. CREDENTIALS — trust bar (landing page) + About page.
-     The trust bar shows: SSM (regNo above) · CIDB grade · years in business
-     (from yearFounded) · then the extra items below.
-     Only list what you can prove. "" = hidden.
+     4. TRUST BAR — landing page, under the hero. 4 short facts.
+     Legal: NEVER show a CIDB grade, licence or years in business as ours
+     (Marico is not a CIDB contractor; incorporated Nov 2025).
      ------------------------------------------------------------------------ */
-  cidbGrade: "",                                       // DEMO: e.g. "G4"; "" until confirmed
   credentials: [
-    { label: "Contractor's All Risk", value: "Fully insured",             icon: "shield-check" },  // DEMO
-    { label: "Site safety",           value: "Full Responsibility", icon: "hard-hat" },      // DEMO
+    { label: "Operated by",  value: "Marico Business Services Sdn. Bhd.", icon: "building-2" },
+    { label: "Our partners", value: "CIDB-registered contractors only",   icon: "badge-check" },
+    { label: "For clients",  value: "Free consultation & matching",       icon: "tag" },
+    { label: "Your project", value: "One point of contact",               icon: "user" },
   ],
 
   /* ------------------------------------------------------------------------
-     5. KEY NUMBERS — landing page counters.
-     REAL numbers only. Set value to null to hide a number.
+     5. KEY NUMBERS — landing page counters, about OUR service only.
+     REAL numbers only. null = hidden; all null = the whole section is hidden.
+     Never: projects completed, sq ft delivered, years, team size (those
+     would describe a contractor).
      ------------------------------------------------------------------------ */
   stats: [
-    { id: "projects", value: 120,    suffix: "+", label: "Projects completed" },   // DEMO
-    { id: "years",    value: 10,     suffix: "",  label: "Years of experience" },  // DEMO
-    { id: "sqft",     value: 250000, suffix: "+", label: "Sq ft delivered" },      // DEMO
-    { id: "team",     value: 35,     suffix: "",  label: "Team members" },         // DEMO
+    { id: "partners",      value: null, suffix: "+", label: "Partner contractors in our network" },
+    { id: "consultations", value: null, suffix: "+", label: "Consultations completed" },
+    { id: "areas",         value: null, suffix: "",  label: "States & territories covered" },
   ],
 };
 
@@ -105,8 +108,13 @@ export const site = {
     { label: "Projects", href: "projects.html" },
     { label: "Contact",  href: "contact.html" },
   ],
-  primaryCta:   { label: "Request a Proposal", href: "contact.html" },
-  secondaryCta: { label: "View Our Projects",  href: "projects.html" },
+  primaryCta:   { label: "Get a Free Consultation", href: "contact.html" },
+  secondaryCta: { label: "How It Works",            href: "index.html#how-it-works" },
+  // Footer, after the copyright line (every page)
+  legalLinks: [
+    { label: "Terms",   href: "terms.html" },
+    { label: "Privacy", href: "privacy.html" },
+  ],
 };
 
 /* --------------------------------------------------------------------------
@@ -246,26 +254,26 @@ export const contactPersons = [
 ];
 
 /* --------------------------------------------------------------------------
-   8. HOW WE WORK — 6-step process (landing page timeline)
+   8. HOW IT WORKS — 5 steps of our referral service (landing page timeline).
+   Never say we manage, supervise or execute the works.
    -------------------------------------------------------------------------- */
 export const process = [
-  { step: 1, title: "Enquiry",                     text: "Tell us about your project by form, phone or WhatsApp.",              icon: "message-circle" },
-  { step: 2, title: "Site Visit & Assessment",     text: "We visit, measure and understand your requirements on site.",         icon: "search" },
-  { step: 3, title: "Design & Proposal",           text: "You receive a design direction and a fixed, itemised quotation.",     icon: "pencil-ruler" },
-  { step: 4, title: "Contract & Schedule",         text: "We agree scope, price and a written timeline before work starts.",    icon: "file-signature" },
-  { step: 5, title: "Execution & Progress Updates", text: "A dedicated project manager runs the site and reports every week.",   icon: "hard-hat" },
-  { step: 6, title: "Handover & Warranty",         text: "Final inspection together, handover, and a written workmanship warranty.", icon: "key-round" },
-];
+  { step: 1, title: "Tell us about your project",         text: "Free consultation by phone, WhatsApp or meeting.",                                  icon: "message-circle" },
+  { step: 2, title: "We shortlist the right contractors",  text: "Matched by project type, size, location and budget.",                               icon: "search" },
+  { step: 3, title: "Site visit & quotations",             text: "Partner contractors assess the site and quote; we help you compare.",               icon: "clipboard-list" },
+  { step: 4, title: "You choose and sign directly",        text: "Your contract is with the contractor you choose.",                                  icon: "file-signature" },
+  { step: 5, title: "We stay in touch to handover",        text: "One point of contact for updates and follow-up.",                                   icon: "handshake" },
+]
 
 /* --------------------------------------------------------------------------
-   9. WHY CHOOSE US — 4 points. Only promise what we actually deliver.
+   9. WHY CLIENTS USE BEST 1 MALAYSIA — 4 points. Only promise what we actually do.
    -------------------------------------------------------------------------- */
-export const whyChooseUs = [
-  { title: "Dedicated project manager",  text: "One point of contact from site visit to handover.",   icon: "user" },
-  { title: "Fixed written quotation",    text: "Itemised scope and price. No hidden costs.",          icon: "file-text" },
-  { title: "Weekly progress reports",    text: "Photo updates every week, so you always know where things stand.", icon: "camera" },
-  { title: "Workmanship warranty",       text: "A written warranty on every completed project.",      icon: "shield-check" },  // DEMO: confirm warranty period
-];
+export const whyChooseUs = [                             // CONFIRM WITH OWNER: keep only what we actually do
+  { title: "Vetted partners",       text: "We check CIDB registration, insurance and past work before introducing a contractor.", icon: "badge-check" },
+  { title: "Free for clients",      text: "Our consultation and matching cost you nothing.",                                   icon: "tag" },
+  { title: "Better comparisons",    text: "Clear quotations, explained in plain language.",                                    icon: "file-text" },
+  { title: "One point of contact",  text: "We follow up so you don't chase multiple parties.",                                 icon: "user" },
+]
 
 /* --------------------------------------------------------------------------
    10. TESTIMONIALS — REAL quotes only, with the client's permission.
@@ -326,7 +334,7 @@ export const enquiry = {
 };
 
 /* --------------------------------------------------------------------------
-   12. ANALYTICS — IDs are public by design (set up in M10). "" = off.
+   12. ANALYTICS — IDs are public by design (set up in M11). "" = off.
    -------------------------------------------------------------------------- */
 export const analytics = {
   ga4MeasurementId: "",                                  // e.g. "G-XXXXXXXXXX"

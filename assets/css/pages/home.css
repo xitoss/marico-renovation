@@ -1,10 +1,10 @@
 /* ==========================================================================
    Landing page (index.html)
-   Section order & backgrounds:
-   hero (navy) → trust bar (white) → on-site photo (navy) → numbers →
-   what we do (white) →
-   featured projects → how we work (navy) → why us → testimonials (white) →
-   CTA band → footer
+   Section order & backgrounds (referral model, M10):
+   hero (navy) → trust bar (white) → how it works (navy) → why clients use us →
+   partner photo band (navy) → what we can help with (white) →
+   partner projects → numbers (white) → testimonials → CTA band → footer
+   Sections with no data (projects, numbers, testimonials) are removed.
    ========================================================================== */
 
 /* ---- 1. Hero ------------------------------------------------------------ */
@@ -115,7 +115,7 @@
 
 /* Desktop: horizontal timeline with a connecting line */
 @media (min-width: 1024px) {
-  .process { grid-template-columns: repeat(6, 1fr); gap: var(--space-4); }
+  .process { grid-template-columns: repeat(var(--steps, 5), 1fr); gap: var(--space-4); }
   .process__step:not(:last-child)::after {
     content: ""; position: absolute; top: 28px; left: 56px; right: calc(var(--space-4) * -1);
     height: 1px; background: rgba(176, 141, 87, 0.45);
@@ -141,7 +141,7 @@
 .quote-card {
   display: flex; flex-direction: column; gap: var(--space-4);
   padding: var(--space-6) var(--space-5) var(--space-5);
-  background: var(--color-bg); border-radius: var(--radius-md);
+  background: var(--color-surface); border-radius: var(--radius-md);
   border-top: 2px solid var(--color-accent);
 }
 .quote-card blockquote { margin: 0; }

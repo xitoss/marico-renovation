@@ -1,7 +1,7 @@
 # Design System
 
 > Output of **M1**. The values here and in `assets/css/tokens.css` must always match.
-> Live test page: `styleguide.html` (not linked from the site, `noindex`).
+> The M1 test page (`styleguide.html`) was removed in M10: the live pages now show every component.
 
 ---
 
@@ -71,7 +71,7 @@
 | Button | Inter | 600, uppercase, 0.1em | 14 px | — |
 
 - Serif for H1–H2 (and display numbers, with `lining-nums`) only. Everything else is Inter.
-- Loaded from Google Fonts with `display=swap`, weights 500/600 (Cormorant) and 400/500/600 (Inter). Preconnect on every page; preload the main file in M10 if Lighthouse asks.
+- Loaded from Google Fonts with `display=swap`, weights 500/600 (Cormorant) and 400/500/600 (Inter). Preconnect on every page; preload the main file in M11 if Lighthouse asks.
 - One `<h1>` per page.
 - Max line length for paragraphs: ~60–70 characters.
 
@@ -196,4 +196,3 @@ Source artwork: `assets/media/brand/logo.png` (2048 px, as supplied). All other 
 | `assets/css/base.css` | Reset, typography, layout helpers, reveal animation |
 | `assets/css/components.css` | Buttons, cards, features, stats, filter, forms, alerts |
 | `assets/css/pages/*.css` | Page-specific styles |
-| `styleguide.html` | Test page with every component |
