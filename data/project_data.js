@@ -1,12 +1,18 @@
 /* ==========================================================================
-   OUR PROJECTS — one object per project, shown on projects.html.
+   PARTNER PROJECTS — one object per project, shown on projects.html.
+
+   These are projects DELIVERED BY OUR PARTNER CONTRACTORS, not by us.
+   Best 1 Malaysia (Marico Business Services) is a consultancy & referral
+   service. Only add a project when the contractor (and the client, if
+   named or recognisable) has given WRITTEN permission to show it here.
 
    HOW TO ADD A PROJECT
    1. Copy the whole DEMO block below (from the opening { to the closing },)
       and paste it under it, inside the [ ].
    2. Give it a new, unique `id` (lowercase-with-dashes, no spaces),
       and set  is_demo: false  (a copy of the demo is still a demo!).
-   3. Put its photos in:  assets/media/projects/<id>/
+   3. Set  permission_confirmed: true  only when you have WRITTEN permission.
+      Put its photos in:  assets/media/projects/<id>/
    4. Fill in the fields. Anything marked OPTIONAL can be left as "" or []
       and that part simply won't show on the page.
    5. Order matters: projects show in the same order as in this list.
@@ -20,6 +26,12 @@
                          the "Projects" menu link, the projects page and the
                          landing page's Featured projects section.
                          Preview the demo anyway: open projects.html?demo
+   contractor  REQUIRED  The partner contractor who did the work, e.g.
+                         "ABC Builders Sdn. Bhd.", or "" to show
+                         "Partner contractor" (if they prefer not to be named).
+   permission_confirmed
+               REQUIRED  true ONLY once you have written permission to show
+                         this project (photos, details, name). false = hidden.
    published   REQUIRED  true = show on the website, false = hide (keep draft).
    featured    REQUIRED  true = also show on the landing page (pick 3–6).
    name        REQUIRED  Project title, e.g. "Corporate Office Fit-Out".
@@ -51,6 +63,8 @@ export const projects = [
   {
     id: "demo-office-fit-out",
     is_demo: true,            // the demo only. Set to false in your copies.
+    contractor: "",           // partner contractor name, or "" = "Partner contractor"
+    permission_confirmed: true,   // demo only. Real projects: true ONLY with written permission
     published: true,
     featured: true,
     name: "Corporate Office Fit-Out (Demo)",

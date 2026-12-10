@@ -248,7 +248,7 @@ Contact persons (name, role, photo, phone, WhatsApp, email) live in `contactPers
 - Cleaning (`deliveredBy: "Marico"`) is the only category Marico delivers itself: its button asks for a quote instead of a consultation (no badge shown).
 - A category can also be linked directly: `services.html#plumbing` opens its pillar and scrolls to the card.
 
-### 5.4 Our Projects (`projects.html`)
+### 5.4 Partner Projects (`projects.html`)
 
 Big clients judge us on past work before anything else. This page is essential.
 
@@ -258,6 +258,8 @@ Big clients judge us on past work before anything else. This page is essential.
 - Clicking a card opens a detail view (`<dialog>`, deep-linkable as `projects.html#<id>`) with gallery (arrows, thumbnails, swipe, keyboard), story, scope, facts and a Request a Proposal button. Full-screen on mobile.
 - Photos are optional everywhere: no photo = branded placeholder.
 - Before/after images where available.
+- Repositioned (M8): these are projects **by our partner contractors**. Each project has `contractor` and `permission_confirmed`; only projects with `permission_confirmed: true` (written permission) are shown. Every card and detail view says *"Delivered by: <contractor>, a Best 1 Malaysia partner contractor."* (or *"Delivered by a Best 1 Malaysia partner contractor."* when not named).
+- No permitted project yet: the Projects nav link, the landing page's Featured projects and the page itself stay hidden (visitors are sent to the home page) instead of a "coming soon" page.
 
 ### 5.5 Contact Us (`contact.html`)
 

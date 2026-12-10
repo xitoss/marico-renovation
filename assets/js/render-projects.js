@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Our Projects page — builds the grid, filter and detail view from
+   Partner Projects page — builds the grid, filter and detail view from
    data/project_data.js. Nothing about individual projects is written in HTML.
    ========================================================================== */
 
 import { projectCategories } from "../../data/project_data.js";
 import { el, icon, url, has, asList } from "./utils.js";
-import { liveProjects } from "./projects.js";
+import { liveProjects, contractorName, deliveredBy } from "./projects.js";
 import { placeholder, projectCard as card } from "./project-card.js";
 
 /* ---- Data --------------------------------------------------------------- */
@@ -102,6 +102,7 @@ function gallery(p) {
 
 function facts(p) {
   const rows = [
+    ["Delivered by", contractorName(p), "hard-hat"],
     ["Client", p.client, "briefcase"],
     ["Location", p.location, "map-pin"],
     ["Completed", p.year, "calendar"],
@@ -140,6 +141,7 @@ function openProject(id) {
         el("div", { class: "story" },
           has(p.category) && el("span", { class: "eyebrow", text: p.category }),
           el("h2", { id: titleId, text: p.name }),
+          el("p", { class: "story__partner", text: deliveredBy(p) }),
           asList(p.long_desc).filter(has).map((para) => el("p", { text: para })),
           scope.length > 0 && el("h3", { text: "Scope of works" }),
           scope.length > 0 && el("ul", { class: "scope", role: "list" }, scope.map((s) => el("li", { class: "tag", text: s }))),
@@ -149,7 +151,7 @@ function openProject(id) {
       ),
       el("div", { class: "dialog-cta" },
         el("p", { text: "Planning something similar?" }),
-        el("a", { class: "btn btn--primary", href: "contact.html" }, "Request a Proposal"),
+        el("a", { class: "btn btn--primary", href: url("contact.html") }, "Get a Free Consultation"),
       ),
     ),
   );

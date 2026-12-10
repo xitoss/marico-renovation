@@ -107,6 +107,7 @@ a.card:hover .card__media img, .card--interactive:hover .card__media img { trans
 .project-card .tag { align-self: flex-start; }
 .project-card h3 { font-size: var(--fs-h3); }
 .project-card p.desc { color: var(--color-text-muted); font-size: var(--fs-small); }
+.project-card .project-card__partner { font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--color-accent-strong); }
 .project-card .link-arrow { margin-top: auto; padding-top: var(--space-2); }
 
 /* Placeholder used when a project has no photo yet */
