@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a Free Consultation | Renovation &amp; Construction Consultancy | Best 1 Malaysia</title>
+  <meta name="description" content="Tell us about your building or renovation project. Free consultation, and we match you with vetted, CIDB-registered partner contractors. Kuala Lumpur &amp; Selangor.">
+  <!-- Remove noindex at launch (M10) -->
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/media/brand/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/media/brand/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/media/brand/favicon/site.webmanifest">
+  <meta name="theme-color" content="#0F1B2D">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Best 1 Malaysia">
+  <meta property="og:title" content="Get a Free Consultation | Best 1 Malaysia">
+  <meta property="og:description" content="Tell us about your project. We match you with vetted, CIDB-registered partner contractors. Free for clients.">
+  <meta property="og:url" content="https://best1malaysia.com/contact.html">
+  <meta property="og:image" content="https://best1malaysia.com/assets/media/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/contact.css">
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/contact.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+
+    <!-- 1. HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Contact us</span>
+        <h1>Get a Free Consultation</h1>
+        <p class="lead">Tell us about your project. We'll get back to you within one business day and match you with the right CIDB-registered partner contractors. Free for clients.</p>
+      </div>
+    </section>
+
+    <!-- 2. FORM + CONTACT DETAILS -->
+    <section class="section">
+      <div class="container contact">
+
+        <!-- Form: fields & options from company_data.js → enquiry, project types from services.js.
+             Sent via WhatsApp (no email service). -->
+        <div class="contact__form">
+          <h2 class="contact__title">Tell us about your project</h2>
+          <p class="contact__intro">Fields marked <span class="req" aria-hidden="true">*</span><span class="visually-hidden">with a star</span> are required.</p>
+
+          <form id="enquiry-form" class="form-grid" novalidate>
+            <div class="field">
+              <label class="field__label" for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-company">Company</label>
+              <input class="input" id="f-company" name="company" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-phone">Phone (if different from your WhatsApp)</label>
+              <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 012-345 6789">
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-email">Email</label>
+              <input class="input" id="f-email" name="email" type="email" autocomplete="email">
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-type">Project type</label>
+              <select class="select" id="f-type" name="project_type"></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-location">Project location</label>
+              <input class="input" id="f-location" name="location" type="text" placeholder="e.g. Petaling Jaya, Selangor">
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-budget">Estimated budget</label>
+              <select class="select" id="f-budget" name="budget"></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-timeline">Preferred timeline</label>
+              <select class="select" id="f-timeline" name="timeline"></select>
+            </div>
+            <div class="field span-all">
+              <label class="field__label" for="f-message">About your project</label>
+              <textarea class="textarea" id="f-message" name="message" placeholder="What would you like done? Size of the space, current condition, anything important."></textarea>
+            </div>
+
+            <div class="field span-all">
+              <label class="checkbox" for="f-consent">
+                <input id="f-consent" name="consent" type="checkbox" required>
+                <span><span id="consent-text"></span> See our <a class="link" href="#privacy">Privacy Notice</a>. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+            </div>
+
+            <div class="span-all contact__submit">
+              <button class="btn btn--primary" type="submit" id="f-submit">
+                <svg class="icon icon--brand" aria-hidden="true"><use href="assets/media/icons/sprite.svg#whatsapp"></use></svg>
+                Send via WhatsApp
+              </button>
+              <p class="contact__free">Opens WhatsApp with your details filled in. Free, with no obligation.</p>
+            </div>
+            <div class="span-all" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <!-- Privacy notice (PDPA 2010) — company_data.js → enquiry.privacyNotice -->
+          <aside class="privacy" id="privacy" aria-labelledby="privacy-title">
+            <h3 id="privacy-title">Privacy Notice</h3>
+            <p id="privacy-text"></p>
+          </aside>
+        </div>
+
+        <!-- Contact persons + company details -->
+        <div class="contact__aside">
+          <section class="people" id="people" aria-labelledby="people-title">
+            <h2 class="contact__subtitle" id="people-title">Talk to us directly</h2>
+            <ul class="people__list" id="people-list" role="list"></ul>
+          </section>
+
+          <section class="details" aria-labelledby="details-title">
+            <h2 class="contact__subtitle" id="details-title">Contact details</h2>
+            <ul class="details__list" id="details-list" role="list"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MAP — company_data.js → mapEmbedUrl ("" = hidden) -->
+    <section class="map" id="map" aria-label="Map"></section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

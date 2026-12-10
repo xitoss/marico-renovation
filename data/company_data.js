@@ -205,14 +205,44 @@ export const about = {
 };
 
 /* --------------------------------------------------------------------------
-   7b. CONTACT PERSONS — shown on the Contact page (M9). Empty list [] = hidden.
-   photo:    "assets/media/team/<name>.webp" (square, ~600 px), or "" for initials
-   phone:    shown as written, e.g. "+60 12-345 6789" ("" = hidden)
-   whatsapp: digits only, starting 60, e.g. "60123456789" ("" = hidden)
-   email:    e.g. "name@maricobusiness.com" ("" = hidden)
+   7b. CONTACT PERSONS — "Talk to us directly" cards on the Contact page.
+
+   HOW TO ADD A PERSON
+   1. Copy one block below (from { to },) and paste it under the last one.
+   2. Save a square photo (400 × 400 px, WebP) as
+      assets/media/contact-persons/<first-name>.webp, or leave photo "" for
+      initials on a navy circle.
+   3. Only add people who have agreed to be shown on the website.
+
+   FIELDS
+   published  true = shown, false = hidden (keep for later)
+   name       as on their business card
+   role       job title, e.g. "Head of Sales"
+   photo      path to the square photo, or ""
+   phone      mobile, shown as written (tap to call). "" = hidden
+   whatsapp   WhatsApp number, any format (+60 …). "" = hidden
+   email      "" = hidden
+   A person is shown only with at least one of phone / whatsapp / email.
    -------------------------------------------------------------------------- */
-export const contactPersons = [                          // CONFIRM WITH OWNER: permission to show name/photo
-  { name: "Md Aminul Islam", role: "Founder & CEO, Marico Business Services", photo: "", phone: "", whatsapp: "", email: "" },
+export const contactPersons = [
+  {
+    published: true,
+    name:     "Ustaz Azmi Abdurrahman",
+    role:     "Head of Sales",
+    photo:    "assets/media/contact-persons/azmi.webp",
+    phone:    "+60 19-957 0717",
+    whatsapp: "+60 19-957 0717",       // CONFIRM WITH OWNER: is this mobile also on WhatsApp?
+    email:    "sales@maricobusiness.com",
+  },
+  {
+    published: true,
+    name:     "Md Moniruzzaman",
+    role:     "Head of Procurement & Logistics",
+    photo:    "assets/media/contact-persons/monir.webp",
+    phone:    "+60 11-2447 6789",
+    whatsapp: "+60 11-2447 6789",       // same number as the company WhatsApp
+    email:    "sales@maricobusiness.com",
+  },
 ];
 
 /* --------------------------------------------------------------------------
@@ -261,15 +291,14 @@ export const testimonials = [
 ];
 
 /* --------------------------------------------------------------------------
-   11. CONTACT FORM — "Request a Proposal" (contact page)
+   11. CONSULTATION FORM — contact page
+   No email service: "Send via WhatsApp" opens WhatsApp to company.whatsapp
+   with everything the visitor typed already filled in.
    -------------------------------------------------------------------------- */
 export const enquiry = {
-  // Form service endpoint (Formspree or Web3Forms). Public by design, not a secret.
-  // Formspree: "https://formspree.io/f/xxxxxxx"   Web3Forms: put the access key below instead.
-  formEndpoint: "",                                      // DEMO: set up in M9
-  web3formsAccessKey: "",                                // only if using Web3Forms
-  successMessage: "Thank you. We've received your request and will contact you within one business day.",
-  errorMessage:   "Sorry, something went wrong. Please try again, or contact us on WhatsApp.",
+  whatsappIntro:  "Hi Best 1 Malaysia, I'd like a free consultation.",   // first line of the message
+  successMessage: "WhatsApp is opening with your details filled in. Just press send there, and we'll get back to you within one business day.",
+  errorMessage:   "WhatsApp couldn't be opened. Please call us or message us on WhatsApp directly.",
 
   // Dropdown options. "Project type" options come from the pillars in services.js.
   budgetRanges: [
@@ -288,8 +317,12 @@ export const enquiry = {
     "Just planning",
   ],
 
+  // Consent checkbox (required). We pass project details to partner contractors,
+  // so the visitor must agree to that (PDPA 2010).
+  consentText: "I agree that Best 1 Malaysia (Marico Business Services Sdn. Bhd.) may share my project details with selected partner contractors so they can contact me about a quotation.",
+
   // PDPA 2010 notice shown under the form. Keep it short and true.
-  privacyNotice: "We collect your name, contact details and project information only to respond to your enquiry and prepare a proposal. We keep it securely, never sell or share it with third parties, and you can ask us to delete it at any time.",
+  privacyNotice: "We collect your name, contact details and project information to respond to your enquiry. With your consent, we share your project details only with the partner contractors we select for your project, so they can contact you about a quotation. We never sell your data, and you can ask us to access, correct or delete it at any time.",
 };
 
 /* --------------------------------------------------------------------------
