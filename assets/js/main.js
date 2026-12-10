@@ -12,7 +12,8 @@
 
 import { company, site } from "../../data/company_data.js";
 import { pillars } from "../../data/services.js";
-import { el, icon, url, has, whatsappLink, telLink, mailLink, addressLines } from "./utils.js";
+import { el, icon, url, has, whatsappLink, telLink, mailLink, addressLines, initReveal } from "./utils.js";
+import { hasProjects, isProjectsLink } from "./projects.js";
 
 const LOGO_WHITE = "assets/media/brand/logo-horizontal-mono-white.svg";
 
@@ -24,6 +25,9 @@ function currentPage() {
 const CURRENT = currentPage();
 const isCurrent = (href) => href.split("#")[0] === CURRENT;
 
+/* Menu links. "Projects" only appears once a real project exists (see projects.js). */
+const NAV = site.nav.filter((item) => hasProjects || !isProjectsLink(item.href));
+
 /* ==========================================================================
    Header + mobile menu
    ========================================================================== */
@@ -31,7 +35,7 @@ function renderHeader(host) {
   const menuId = "mobile-menu";
 
   const navLinks = (cls) => el("ul", { class: cls, role: "list" },
-    site.nav.map((item) => el("li", {},
+    NAV.map((item) => el("li", {},
       el("a", { href: url(item.href), "aria-current": isCurrent(item.href) ? "page" : null, text: item.label }))));
 
   const toggle = el("button", {
@@ -138,7 +142,7 @@ function renderFooter(host) {
               el("a", { href, target: "_blank", rel: "noopener", "aria-label": SOCIAL_LABELS[name] || name }, icon(name))))),
         ),
         col("Company",
-          el("ul", { role: "list" }, site.nav.map((item) => el("li", {}, el("a", { href: url(item.href), text: item.label }))))),
+          el("ul", { role: "list" }, NAV.map((item) => el("li", {}, el("a", { href: url(item.href), text: item.label }))))),
         col("Services",
           el("ul", { role: "list" }, pillars.map((p) => el("li", {}, el("a", { href: url(`services.html#${p.id}`), text: p.title }))))),
         col("Contact",
@@ -171,27 +175,12 @@ function renderWhatsAppFloat() {
       el("span", { class: "wa-float__label", "aria-hidden": "true", text: "WhatsApp us" })));
 }
 
-/* ==========================================================================
-   Scroll reveal: elements with class="reveal" fade up once visible
-   ========================================================================== */
-function initReveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!items.length) return;
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    items.forEach((n) => n.classList.add("is-visible"));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -10% 0px" });
-  items.forEach((n) => io.observe(n));
-}
-
 /* ---- Start -------------------------------------------------------------- */
+if (!hasProjects) document.querySelectorAll("[data-needs-projects]").forEach((n) => n.remove());
 const header = document.getElementById("site-header");
 const footer = document.getElementById("site-footer");
 if (header) renderHeader(header);
 document.querySelectorAll("[data-cta-band]").forEach(renderCtaBand);
 if (footer) renderFooter(footer);
 renderWhatsAppFloat();
-initReveal();
+initReveal(document);

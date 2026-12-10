@@ -4,7 +4,8 @@
    HOW TO ADD A PROJECT
    1. Copy the whole DEMO block below (from the opening { to the closing },)
       and paste it under it, inside the [ ].
-   2. Give it a new, unique `id` (lowercase-with-dashes, no spaces).
+   2. Give it a new, unique `id` (lowercase-with-dashes, no spaces),
+      and set  is_demo: false  (a copy of the demo is still a demo!).
    3. Put its photos in:  assets/media/projects/<id>/
    4. Fill in the fields. Anything marked OPTIONAL can be left as "" or []
       and that part simply won't show on the page.
@@ -13,6 +14,12 @@
    FIELDS
    id          REQUIRED  Unique, lowercase-with-dashes. Used in the link
                          (projects.html#<id>) and as the photo folder name.
+   is_demo     REQUIRED  true = demo/example only, NEVER shown on the website.
+                         false = a real project.
+                         While there is no real project, the website hides
+                         the "Projects" menu link, the projects page and the
+                         landing page's Featured projects section.
+                         Preview the demo anyway: open projects.html?demo
    published   REQUIRED  true = show on the website, false = hide (keep draft).
    featured    REQUIRED  true = also show on the landing page (pick 3–6).
    name        REQUIRED  Project title, e.g. "Corporate Office Fit-Out".
@@ -40,9 +47,11 @@
 
 export const projects = [
   // ---- DEMO PROJECT: copy this block for each real project ---------------
+  // Keep it here as the example to copy. It is never shown on the website.
   {
     id: "demo-office-fit-out",
-    published: true,          // set to false (or delete this block) once real projects are added
+    is_demo: true,            // the demo only. Set to false in your copies.
+    published: true,
     featured: true,
     name: "Corporate Office Fit-Out (Demo)",
     category: "Commercial",

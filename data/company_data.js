@@ -110,6 +110,21 @@ export const site = {
 };
 
 /* --------------------------------------------------------------------------
+   6b. HOME PAGE — hero photo and client logos
+   -------------------------------------------------------------------------- */
+export const home = {
+  // Full-width hero photo of your best finished project (landscape, ~1920 px
+  // wide, WebP, under 300 KB). "" = elegant navy background instead.
+  heroImage:    "",                  // e.g. "assets/media/projects/<id>/cover.webp"
+  heroImageAlt: "",                  // describe the photo, e.g. "Completed open-plan office in KL"
+
+  // Client / partner logos for the trust bar. ONLY with the client's permission.
+  // Each: { name: "Company name", logo: "assets/media/clients/<name>.svg" }
+  // Empty list = no logo row.
+  clients: [],
+};
+
+/* --------------------------------------------------------------------------
    7. ABOUT US
    -------------------------------------------------------------------------- */
 export const about = {
@@ -176,7 +191,7 @@ export const whyChooseUs = [
    -------------------------------------------------------------------------- */
 export const testimonials = [
   {
-    published: true,                                     // DEMO: set false (or replace) before launch
+    published: false,                                     // DEMO: set false (or replace) before launch
     quote: "DEMO: Replace with a real client quote, two or three sentences about the result and the experience of working with us.",
     name: "Client Name (Demo)",
     role: "Facilities Manager",
@@ -184,7 +199,7 @@ export const testimonials = [
     project: "demo-office-fit-out",                      // optional: id from project_data.js, links to that project
   },
   {
-    published: true,                                     // DEMO
+    published: false,                                     // DEMO
     quote: "DEMO: A second real client quote. Specific details (on time, on budget, clean site) are more convincing than general praise.",
     name: "Client Name (Demo)",
     role: "Homeowner",

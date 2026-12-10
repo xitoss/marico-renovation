@@ -5,7 +5,7 @@
 - [x] M2 — Media & assets
 - [x] M3 — Data files
 - [x] M4 — Layout shell
-- [ ] M5 — Landing page
+- [x] M5 — Landing page
 - [ ] M6 — About Us page
 - [ ] M7 — Services page
 - [ ] M8 — Projects page
