@@ -10,6 +10,7 @@
 import { company, enquiry, contactPersons } from "../../data/company_data.js";
 import { pillars } from "../../data/services.js";
 import { el, icon, url, has, asList, whatsappLink, telLink, mailLink, addressLines } from "./utils.js";
+import { track } from "./seo.js";
 
 const $ = (id) => document.getElementById(id);
 const form = $("enquiry-form");
@@ -88,9 +89,12 @@ function send() {
   const text = [enquiry.whatsappIntro, "", ...details().map(([k, v]) => `${k}: ${v}`)].join("\n");
   const wa = whatsappLink(text);
   if (!wa) throw new Error("No WhatsApp number in company_data.js");
-  // Must run straight from the click, or browsers block the new tab
-  const win = window.open(wa, "_blank", "noopener");
-  if (!win) location.href = wa;                         // pop-up blocked: open in this tab
+  track("enquiry_form", { project_type: String(new FormData(form).get("project_type") || "") });
+  // Must run straight from the click, or browsers block the new tab.
+  // (No "noopener" feature here: with it, window.open always returns null.)
+  const win = window.open(wa, "_blank");
+  if (win) win.opener = null;
+  else location.href = wa;                              // pop-up blocked: open in this tab
   return enquiry.successMessage;
 }
 

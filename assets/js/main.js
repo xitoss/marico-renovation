@@ -14,6 +14,7 @@ import { company, site, about } from "../../data/company_data.js";
 import { pillars } from "../../data/services.js";
 import { el, icon, url, has, whatsappLink, telLink, mailLink, addressLines, initReveal } from "./utils.js";
 import { hasProjects, isProjectsLink } from "./projects.js";
+import "./seo.js";                       // structured data + analytics
 
 const LOGO_COLOR = "assets/media/brand/logo-horizontal.svg";             // header (white bar)
 const LOGO_WHITE = "assets/media/brand/logo-horizontal-mono-white.svg";  // footer (navy)

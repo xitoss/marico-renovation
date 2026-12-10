@@ -7,8 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Notice | Best 1 Malaysia</title>
   <meta name="description" content="How Best 1 Malaysia (Marico Business Services Sdn. Bhd.) collects, uses and protects your personal data under Malaysia's Personal Data Protection Act 2010.">
-  <!-- Remove noindex at launch (M11) -->
-  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://best1malaysia.com/privacy.html">
 
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/media/brand/favicon/favicon.svg" type="image/svg+xml">
@@ -18,12 +17,14 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Best 1 Malaysia">
+  <meta property="og:locale" content="en_MY">
   <meta property="og:title" content="Privacy Notice | Best 1 Malaysia">
   <meta property="og:description" content="How we collect, use and protect your personal data (PDPA 2010).">
   <meta property="og:url" content="https://best1malaysia.com/privacy.html">
   <meta property="og:image" content="https://best1malaysia.com/assets/media/brand/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Best 1 Malaysia: Building &amp; Renovation Consultancy">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,8 +137,14 @@
 
           <section id="cookies">
             <h2><span>8.</span>Cookies &amp; third-party content</h2>
-            <p>This website does not use its own cookies or collect personal data by itself. Some pages show content from other services, such as the Google Map on our Contact page and fonts from Google Fonts. Those services may receive technical information (such as your IP address) and set their own cookies, under their own privacy policies.</p>
-            <!-- M11: update this section when Google Analytics / Meta Pixel are added -->
+            <!-- Paragraphs marked data-analytics="…" are shown only when that tool's ID
+                 is set in company_data.js → analytics (assets/js/legal.js), so this
+                 notice always matches what the site really loads. -->
+            <p data-analytics="none">This website does not use its own cookies or collect personal data by itself.</p>
+            <p data-analytics="ga4">We use <strong>Google Analytics</strong> to understand how visitors use this website, such as which pages are viewed and which buttons are tapped. It sets cookies and receives technical information such as your IP address, browser and device type. We use this only as statistics to improve the website. See <a class="link" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses this information<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+            <p data-analytics="pixel">We use the <strong>Meta Pixel</strong> (Facebook / Instagram) to measure how well our adverts work and to show our adverts to people who have visited this website. It sets cookies and sends Meta technical information about your visit. See <a class="link" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a> and manage ad preferences in your Facebook or Instagram settings.</p>
+            <p data-analytics="any">You can block or delete cookies in your browser settings. The website will still work.</p>
+            <p>Some pages show content from other services, such as the Google Map on our Contact page and fonts from Google Fonts. Those services may receive technical information (such as your IP address) and set their own cookies, under their own privacy policies.</p>
           </section>
 
           <section id="changes">

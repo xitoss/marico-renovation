@@ -66,8 +66,8 @@
 ├── CNAME                      # Custom domain for GitHub Pages (best1malaysia.com)
 ├── favicon.ico                # Copy of the favicon at the root (browsers request /favicon.ico)
 ├── MILESTONES.md              # Milestone checklist
-├── robots.txt
-├── sitemap.xml
+├── robots.txt               # Allows all, points to the sitemap
+├── sitemap.xml                # Indexable pages only; update <lastmod> on content changes
 ├── PROJECT_SPEC.md            # This file
 ├── DESIGN_SYSTEM.md           # Output of M1
 │
@@ -80,6 +80,7 @@
 │   ├── js/
 │   │   ├── main.js            # Header, mobile menu, CTA band, footer, WhatsApp button, scroll reveal
 │   │   ├── utils.js           # Shared helpers: root-relative URLs, icons, WhatsApp/tel/mail links
+│   │   ├── seo.js             # JSON-LD structured data, GA4 + Meta Pixel, lead events (via main.js)
 │   │   ├── home.js            # Fills the landing page sections from data
 │   │   ├── project-card.js    # Project card + photo placeholder (landing + projects)
 │   │   ├── render-services.js # Builds services page from data
@@ -335,7 +336,8 @@ Final values go in `DESIGN_SYSTEM.md` and `assets/css/tokens.css`. Starting prop
 - **SEO:**
   - Unique `<title>` and meta description per page, one `<h1>` per page.
   - Open Graph + Twitter tags with a 1200×630 share image (shows nicely when shared on Facebook and WhatsApp).
-  - Schema.org `GeneralContractor` JSON-LD with name, address, phone, area served.
+  - Schema.org `ProfessionalService` JSON-LD (never `GeneralContractor`: we are not the contractor) with name, address, phone, hours, area served and the services catalogue, plus `Organization` (Marico), `WebSite` and breadcrumbs. Built from /data by `assets/js/seo.js`.
+  - A `<link rel="canonical">` on every page; `noindex` only on 404, coming-soon, template, and projects until real projects exist.
   - `sitemap.xml` and `robots.txt`; submit the sitemap to Google Search Console.
   - Link the site to the Google Business Profile.
 - **Browsers:** latest Chrome, Safari (incl. iPhone), Edge, Firefox.
@@ -381,6 +383,7 @@ Each milestone has a branch, a deliverable and a **Definition of Done (DoD)**. A
 | **M9** | Contact Us page | Consultation form sent via WhatsApp, contact persons, map, details, privacy notice | A test request opens WhatsApp with all details filled in |
 | **M10** | Final touch & revision | Revision pass over the whole site: apply the referral-model wording to pages built before M6 (landing page, header, footer, 404), footer operator disclosure + Terms & Privacy pages, resolve every `CONFIRM WITH OWNER` item, consistent wording and visuals across pages, owner's review notes | Wording audit finds no claim that we are the contractor; every page has the footer disclosure and Terms/Privacy links; all 4 test widths checked; owner signs off |
 | **M11** | SEO, analytics & launch QA | Meta/OG tags, JSON-LD, sitemap, robots, GA4 + Meta Pixel, Lighthouse checks, cross-browser test | Lighthouse ≥ 90 on every page; Search Console verified; site announced on Facebook |
+| **M12** | Service pages, Bahasa Malaysia & reviews | One page per main service (own title, description and searches, e.g. "office renovation KL"), a Bahasa Malaysia version of the site (incl. the PDPA privacy notice), Google reviews on the site | Each service page indexed in Search Console; BM pages linked with `hreflang`; referral wording audit passes on every new page |
 
 ### Suggested schedule (fits the 15-day business plan, website days 8–15)
 
