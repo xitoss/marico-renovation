@@ -61,6 +61,7 @@
 ├── contact.html
 ├── terms.html                 # Terms of Use (referral model, DRAFT until legal review)
 ├── privacy.html               # Privacy Notice, PDPA 2010 (DRAFT; BM version needed)
+├── thank-you.html             # Shown after the form is sent; counts the form conversion (noindex, Disallowed, never linked)
 ├── 404.html                   # Custom "page not found" (root-relative paths: served for any missing URL)
 ├── template.html              # Starting point for every new page (noindex)
 ├── CNAME                      # Custom domain for GitHub Pages (best1malaysia.com)
@@ -80,14 +81,16 @@
 │   ├── js/
 │   │   ├── main.js            # Header, mobile menu, CTA band, footer, WhatsApp button, scroll reveal
 │   │   ├── utils.js           # Shared helpers: root-relative URLs, icons, WhatsApp/tel/mail links
-│   │   ├── seo.js             # JSON-LD structured data, GA4 + Meta Pixel, lead events (via main.js)
+│   │   ├── seo.js             # JSON-LD structured data (via main.js)
+│   │   ├── tracking.js        # Google Ads + GA4 + Meta Pixel, conversions, WhatsApp/phone click tracking (via main.js)
+│   │   ├── thank-you.js       # Counts the form conversion once, adds WhatsApp/phone buttons
 │   │   ├── home.js            # Fills the landing page sections from data
 │   │   ├── project-card.js    # Project card + photo placeholder (landing + projects)
 │   │   ├── render-services.js # Builds services page from data
 │   │   ├── projects.js        # Which projects are shown (published, permission, not demo)
 │   │   ├── render-projects.js # Builds "Partner Projects" page from data/project_data.js
 │   │   ├── about.js           # Fills the About page from data
-│   │   ├── contact.js         # Consultation form (sent via WhatsApp), contact persons, map
+│   │   ├── contact.js         # Consultation form (Web3Forms → thank-you.html), contact persons, map
 │   │   └── legal.js           # Fills company details into Terms & Privacy
 │   └── media/
 │       ├── brand/             # Logo family (SVG + PNG + WebP), favicon/ set, og-image.jpg
@@ -97,6 +100,7 @@
 │
 └── data/
     ├── company_data.js        # Company info, nav, about, process, testimonials, form options
+    ├── tracking.js            # Every tracking ID (Google Ads, conversions, GA4, Meta Pixel): typed nowhere else
     ├── services.js            # Service pillars, categories, services
     └── project_data.js        # Portfolio entries (Our Projects page)
 ```
@@ -120,8 +124,9 @@ Everything about the company, typed once. Values marked `// DEMO` are placeholde
 | `process` | 6 steps (title, text, icon) | Landing "How we work" |
 | `whyChooseUs` | 4 points (title, text, icon) | Landing + About |
 | `testimonials` | quote, name, role, company, optional project id, `published` | Landing |
-| `enquiry` | form endpoint / key, success & error messages, `budgetRanges[]`, `timelines[]`, PDPA `privacyNotice` | Contact form |
-| `analytics` | GA4 measurement ID, Meta Pixel ID | All pages (M11) |
+| `enquiry` | `web3formsAccessKey`, email subject, error message, WhatsApp-fallback texts, `budgetRanges[]`, `timelines[]`, PDPA `privacyNotice` | Contact form |
+
+Tracking IDs (Google Ads, conversion labels, GA4, Meta Pixel) live in **`data/tracking.js`** only. An ID that is `""` or still contains `XXXX` is skipped.
 
 ### 3.2 `data/services.js` — structure
 
@@ -280,7 +285,8 @@ Big clients judge us on past work before anything else. This page is essential.
 - Contact details from `company_data.js`: phone, WhatsApp, email, office address, business hours.
 - Contact persons from `contactPersons`: photo (or initials), name, role, tap-to-call, WhatsApp and email links. A person with no phone, WhatsApp or email is not shown.
 - Repositioned (M9): heading **"Get a Free Consultation"**. Required consent checkbox: *"I agree that Best 1 Malaysia (Marico Business Services Sdn. Bhd.) may share my project details with selected partner contractors so they can contact me about a quotation."* The privacy notice says the same. The office address is shown under Marico's registered name.
-- No email form service (owner's decision, M9): **"Send via WhatsApp"** opens WhatsApp to `company.whatsapp` with the form details filled in. Required: name + consent; phone and email are optional (WhatsApp already gives us the number). Visitors can also call or WhatsApp the contact persons directly.
+- Sent with **Web3Forms** (`enquiry.web3formsAccessKey`); the enquiry arrives by email. Required: name, phone/WhatsApp, consent. On success the visitor goes to `thank-you.html`, which counts the Google Ads form conversion once (sessionStorage flag `leadSubmitted`). On error the message is shown and nothing is counted. Until the access key is set, the form falls back to **"Send via WhatsApp"** (M9 behaviour: phone optional, no form conversion). Visitors can also call or WhatsApp the contact persons directly.
+- Conversions (Google Ads): form sent (on `thank-you.html`), any WhatsApp link click, any `tel:` link click. Repeat clicks on the same link within 3 s are ignored. See `assets/js/tracking.js`.
 - Google Maps embed.
 - Short privacy notice (PDPA 2010): what we collect and why, and that we never sell data.
 

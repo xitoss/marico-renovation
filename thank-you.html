@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Thank-you page: shown only after the consultation form is sent (contact.js).
+       Not linked from anywhere, not in sitemap.xml, Disallowed in robots.txt.
+       Counts the Google Ads "formSubmit" conversion once per sent form (thank-you.js). -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank You | Best 1 Malaysia</title>
+  <meta name="description" content="Thank you for your enquiry. Best 1 Malaysia will contact you to discuss your project.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Favicons -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/media/brand/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/media/brand/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/media/brand/favicon/site.webmanifest">
+  <meta name="theme-color" content="#0F1B2D">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <style>
+    .thank-you { min-height: 100vh; display: flex; align-items: center; }
+    .thank-you h1 { max-width: 22ch; }
+    .thank-you .btn-group { margin-top: var(--space-6); }
+  </style>
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/thank-you.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero thank-you">
+      <div class="container">
+        <span class="eyebrow">Request received</span>
+        <h1>Thank you. We've received your request.</h1>
+        <!-- CONFIRM WITH OWNER: "within 1 working day" response time -->
+        <p class="lead">Our team will contact you within 1 working day to discuss your project. For anything urgent, WhatsApp us.</p>
+        <!-- WhatsApp and phone buttons are added by thank-you.js from company_data.js -->
+        <div class="btn-group on-dark" id="thank-you-actions">
+          <a class="btn btn--secondary" href="index.html">Back to Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

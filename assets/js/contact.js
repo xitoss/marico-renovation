@@ -3,14 +3,16 @@
    Everything comes from data/company_data.js (enquiry, contactPersons,
    company) and data/services.js (project types).
 
-   Sending: no email service. "Send via WhatsApp" opens WhatsApp to
-   company.whatsapp with the visitor's details filled in.
+   Sending: the form is posted to Web3Forms (enquiry.web3formsAccessKey).
+   On success only, it sets sessionStorage "leadSubmitted" and goes to
+   thank-you.html, which counts the Google Ads conversion once.
+   Without an access key it falls back to "Send via WhatsApp" (opens WhatsApp
+   with the visitor's details filled in; no form conversion is counted).
    ========================================================================== */
 
 import { company, enquiry, contactPersons } from "../../data/company_data.js";
 import { pillars } from "../../data/services.js";
 import { el, icon, url, has, asList, whatsappLink, telLink, mailLink, addressLines } from "./utils.js";
-import { track } from "./seo.js";
 
 const $ = (id) => document.getElementById(id);
 const form = $("enquiry-form");
@@ -38,7 +40,7 @@ function fillForm() {
 /* ---- Validation --------------------------------------------------------- */
 const MESSAGES = {
   name: "Please enter your name.",
-  phone: "Please check the phone number, e.g. 012-345 6789.",
+  phone: "Please enter a phone number we can call or WhatsApp, e.g. 012-345 6789.",
   email: "Please enter a valid email address, e.g. name@company.com.",
   consent: "Please tick this box so we can pass your details to our partner contractors.",
 };
@@ -75,6 +77,12 @@ function check(input) {
 
 
 /* ---- Sending ------------------------------------------------------------ */
+const ACCESS_KEY = String(enquiry.web3formsAccessKey || "").trim();
+const USE_FORM = has(ACCESS_KEY) && !/XXXX/i.test(ACCESS_KEY);
+const ENDPOINT = "https://api.web3forms.com/submit";
+const THANK_YOU = "thank-you.html";
+const submitBtn = $("f-submit");
+
 const LABELS = {
   name: "Name", company: "Company", phone: "Phone", email: "Email", project_type: "Project type",
   location: "Project location", budget: "Budget", timeline: "Timeline", message: "Message",
@@ -85,11 +93,33 @@ function details() {
   return Object.entries(LABELS).map(([key, label]) => [label, String(data.get(key) || "").trim()]).filter(([, v]) => v);
 }
 
-function send() {
+/** Web3Forms: resolves only when the service confirms the enquiry was received. */
+async function sendForm() {
+  const data = new FormData(form);
+  const payload = {
+    access_key: ACCESS_KEY,
+    subject: enquiry.emailSubject,
+    from_name: company.brandName,
+    botcheck: data.get("botcheck") ? true : "",
+    ...Object.fromEntries(details()),
+    Consent: "Yes, agreed to the consent text on the form",
+  };
+  const email = String(data.get("email") || "").trim();
+  if (email) payload.replyto = email;
+  const res = await fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.success !== true) throw new Error(json.message || `HTTP ${res.status}`);
+}
+
+/** WhatsApp fallback (no access key yet). */
+function sendWhatsApp() {
   const text = [enquiry.whatsappIntro, "", ...details().map(([k, v]) => `${k}: ${v}`)].join("\n");
   const wa = whatsappLink(text);
   if (!wa) throw new Error("No WhatsApp number in company_data.js");
-  track("enquiry_form", { project_type: String(new FormData(form).get("project_type") || "") });
   // Must run straight from the click, or browsers block the new tab.
   // (No "noopener" feature here: with it, window.open always returns null.)
   const win = window.open(wa, "_blank");
@@ -107,26 +137,66 @@ function showStatus(type, text) {
   status.firstChild.focus();
 }
 
+/** Without an access key the form goes back to the old "Send via WhatsApp" mode. */
+function setWhatsAppMode() {
+  $("f-phone-label").textContent = "Phone (if different from your WhatsApp)";
+  $("f-phone-req").remove();
+  $("f-phone").required = false;
+  submitBtn.replaceChildren(icon("whatsapp"), " Send via WhatsApp");
+  $("f-submit-note").textContent = "Opens WhatsApp with your details filled in. Free, with no obligation.";
+}
+
+let sending = false;
+function setSending(on) {
+  sending = on;
+  submitBtn.disabled = on;
+  submitBtn.setAttribute("aria-busy", String(on));
+  if (on) { submitBtn.dataset.label = submitBtn.textContent; submitBtn.textContent = enquiry.sendingText; }
+  else if (submitBtn.dataset.label) submitBtn.textContent = submitBtn.dataset.label;
+}
+
 function initForm() {
   fillForm();
+  if (!USE_FORM) setWhatsAppMode();
+  // Back button from thank-you.html can restore this page with the button still "Sending…"
+  window.addEventListener("pageshow", (e) => { if (e.persisted && sending) setSending(false); });
   // Re-check a field as soon as the visitor fixes it
   [...form.querySelectorAll("[required], #f-phone, #f-email")].forEach((input) =>
     input.addEventListener(input.type === "checkbox" ? "change" : "blur", () => {
       if (input.closest(".field--invalid") || input.value) check(input);
     }));
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (sending) return;                                // already sending: ignore double clicks
     // Check required fields, plus phone/email if the visitor filled them in
     const toCheck = [...form.querySelectorAll("[required], #f-phone, #f-email")];
     const invalid = toCheck.filter((input) => !check(input));
     if (invalid.length) { invalid[0].focus(); return; }
-    try {
-      showStatus("success", send());                    // keep the form filled in, in case they come back
-    } catch (err) {
-      console.error("Form not sent:", err);
-      showStatus("error", enquiry.errorMessage);
+    if (!USE_FORM) {
+      try {
+        showStatus("success", sendWhatsApp());          // keep the form filled in, in case they come back
+      } catch (err) {
+        console.error("Form not sent:", err);
+        showStatus("error", enquiry.whatsappErrorMessage);
+      }
+      return;
     }
+
+    status.replaceChildren();
+    setSending(true);
+    try {
+      await sendForm();
+    } catch (err) {
+      // Not sent: show the error, stay on the page, count nothing.
+      console.error("Form not sent:", err);
+      setSending(false);
+      showStatus("error", enquiry.errorMessage);
+      return;
+    }
+    // Sent. thank-you.html counts the conversion once, then removes this flag.
+    try { sessionStorage.setItem("leadSubmitted", "1"); } catch { /* storage blocked: no conversion, still redirect */ }
+    window.location.href = THANK_YOU;
   });
 }
 
