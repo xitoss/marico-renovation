@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SEO & analytics — imported by main.js, runs on every page.
+   SEO — imported by main.js, runs on every page.
 
    1. Structured data (Schema.org JSON-LD) for Google, built from /data so
       the phone, address, hours and services are never typed twice.
@@ -8,17 +8,14 @@
       Type: ProfessionalService (a LocalBusiness), NOT GeneralContractor:
       Best 1 Malaysia is a consultancy & referral service, the works are done
       by partner contractors (see docs / PROJECT_SPEC §0).
-   2. Google Analytics 4 + Meta Pixel, only when their IDs are set in
-      company_data.js → analytics. Nothing loads while the IDs are "".
-   3. Lead events: taps on WhatsApp, phone and email links, plus the enquiry
-      form (contact.js calls track()). Shown in GA4 as "generate_lead" and
-      in Meta as "Contact".
+   Analytics, Google Ads and Meta Pixel live in assets/js/tracking.js
+   (IDs in data/tracking.js).
 
    Title, description, canonical and Open Graph tags stay in each page's
    HTML <head>: they must be there before any script runs.
    ========================================================================== */
 
-import { company, site, about, analytics } from "../../data/company_data.js";
+import { company, site, about } from "../../data/company_data.js";
 import { pillars } from "../../data/services.js";
 import { has } from "./utils.js";
 
@@ -210,70 +207,5 @@ function addStructuredData() {
   document.head.append(script);
 }
 
-/* ==========================================================================
-   Analytics
-   ========================================================================== */
-const GA = String(analytics?.ga4MeasurementId || "").trim();
-const PIXEL = String(analytics?.metaPixelId || "").trim();
-const onLiveSite = () => SITE && location.origin === new URL(SITE).origin;
-
-function loadScript(src) {
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = src;
-  document.head.append(s);
-}
-
-function initAnalytics() {
-  if (!onLiveSite()) return;                     // never count local previews
-  if (GA) {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", GA);
-    loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA)}`);
-  }
-  if (PIXEL) {
-    /* Meta's standard loader, rewritten readably */
-    const fbq = function fbq() {
-      fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
-    };
-    if (!window.fbq) {
-      window.fbq = fbq;
-      window._fbq = fbq;
-      fbq.push = fbq; fbq.loaded = true; fbq.version = "2.0"; fbq.queue = [];
-      loadScript("https://connect.facebook.net/en_US/fbevents.js");
-    }
-    window.fbq("init", PIXEL);
-    window.fbq("track", "PageView");
-  }
-}
-
-/**
- * Record a lead. method: "whatsapp" | "phone" | "email" | "enquiry_form".
- * Safe to call when analytics is off.
- */
-export function track(method, details = {}) {
-  if (typeof window.gtag === "function") {
-    window.gtag("event", "generate_lead", { method, page: location.pathname, ...details });
-  }
-  if (typeof window.fbq === "function") {
-    window.fbq("track", "Contact", { method });
-  }
-}
-
-function trackContactClicks() {
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest?.("a[href]");
-    if (!a) return;
-    const href = a.getAttribute("href") || "";
-    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) track("whatsapp", { link_text: a.textContent.trim().slice(0, 60) });
-    else if (href.startsWith("tel:")) track("phone");
-    else if (href.startsWith("mailto:")) track("email");
-  }, { capture: true });
-}
-
 /* ---- Start -------------------------------------------------------------- */
 addStructuredData();
-initAnalytics();
-trackContactClicks();

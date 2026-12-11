@@ -300,13 +300,23 @@ export const testimonials = [
 
 /* --------------------------------------------------------------------------
    11. CONSULTATION FORM — contact page
-   No email service: "Send via WhatsApp" opens WhatsApp to company.whatsapp
-   with everything the visitor typed already filled in.
+   Sent by Web3Forms (free): the enquiry arrives by email, then the visitor
+   is taken to thank-you.html (where the Google Ads conversion is counted).
+   Access key: web3forms.com → enter the email that should receive the
+   enquiries → the key arrives by email. It is public by design.
+   Until a key is set (""), the form falls back to "Send via WhatsApp": it
+   opens WhatsApp with the visitor's details filled in (no conversion counted).
    -------------------------------------------------------------------------- */
 export const enquiry = {
+  web3formsAccessKey: "",                                // e.g. "a1b2c3d4-…"; "" = WhatsApp fallback
+  emailSubject:   "New consultation request from best1malaysia.com",
+  sendingText:    "Sending…",                            // submit button text while sending
+  errorMessage:   "Sorry, your request couldn't be sent. Please try again, or call or WhatsApp us directly.",
+
+  // WhatsApp fallback (only while web3formsAccessKey is "")
   whatsappIntro:  "Hi Best 1 Malaysia, I'd like a free consultation.",   // first line of the message
   successMessage: "WhatsApp is opening with your details filled in. Just press send there, and we'll get back to you within one business day.",
-  errorMessage:   "WhatsApp couldn't be opened. Please call us or message us on WhatsApp directly.",
+  whatsappErrorMessage: "WhatsApp couldn't be opened. Please call us or message us on WhatsApp directly.",
 
   // Dropdown options. "Project type" options come from the pillars in services.js.
   budgetRanges: [
@@ -331,18 +341,4 @@ export const enquiry = {
 
   // PDPA 2010 notice shown under the form. Keep it short and true.
   privacyNotice: "We collect your name, contact details and project information to respond to your enquiry. With your consent, we share your project details only with the partner contractors we select for your project, so they can contact you about a quotation. We never sell your data, and you can ask us to access, correct or delete it at any time.",
-};
-
-/* --------------------------------------------------------------------------
-   12. ANALYTICS — IDs are public by design. "" = off (nothing is loaded).
-   Loaded by assets/js/seo.js, only on the live site (never on local previews).
-   The Privacy page's cookies section updates itself to match.
-   GA4:  analytics.google.com → Admin → Data streams → Web → "Measurement ID"
-   Meta: business.facebook.com → Events Manager → Data sources → Pixel ID
-   Leads are recorded when someone taps WhatsApp / call / email or sends the
-   enquiry form (GA4 event "generate_lead", Meta event "Contact").
-   -------------------------------------------------------------------------- */
-export const analytics = {
-  ga4MeasurementId: "",                                  // e.g. "G-XXXXXXXXXX"
-  metaPixelId:      "",                                  // e.g. "123456789012345"
 };

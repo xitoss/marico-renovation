@@ -2,7 +2,10 @@
 # Every public page may be crawled. Pages that must stay out of Google
 # (404, coming-soon, template, projects until real projects exist) carry
 # <meta name="robots" content="noindex"> instead, so Google can read that tag.
+# thank-you.html (shown only after the form is sent) is also disallowed here,
+# and carries noindex, nofollow too.
 User-agent: *
 Allow: /
+Disallow: /thank-you.html
 
 Sitemap: https://best1malaysia.com/sitemap.xml

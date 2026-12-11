@@ -58,7 +58,8 @@
       <div class="container contact">
 
         <!-- Form: fields & options from company_data.js → enquiry, project types from services.js.
-             Sent via WhatsApp (no email service). -->
+             Sent by Web3Forms, then the visitor goes to thank-you.html.
+             Without an access key, contact.js switches it back to "Send via WhatsApp". -->
         <div class="contact__form">
           <h2 class="contact__title">Tell us about your project</h2>
           <p class="contact__intro">Fields marked <span class="req" aria-hidden="true">*</span><span class="visually-hidden">with a star</span> are required.</p>
@@ -73,8 +74,8 @@
               <input class="input" id="f-company" name="company" type="text" autocomplete="organization">
             </div>
             <div class="field">
-              <label class="field__label" for="f-phone">Phone (if different from your WhatsApp)</label>
-              <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 012-345 6789">
+              <label class="field__label" for="f-phone"><span id="f-phone-label">Phone / WhatsApp</span> <span class="req" id="f-phone-req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 012-345 6789" required>
             </div>
             <div class="field">
               <label class="field__label" for="f-email">Email</label>
@@ -108,12 +109,12 @@
               </label>
             </div>
 
+            <!-- Spam trap: people never see or tick this; Web3Forms rejects the form if it is ticked -->
+            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
             <div class="span-all contact__submit">
-              <button class="btn btn--primary" type="submit" id="f-submit">
-                <svg class="icon icon--brand" aria-hidden="true"><use href="assets/media/icons/sprite.svg#whatsapp"></use></svg>
-                Send via WhatsApp
-              </button>
-              <p class="contact__free">Opens WhatsApp with your details filled in. Free, with no obligation.</p>
+              <button class="btn btn--primary" type="submit" id="f-submit">Get a Free Consultation</button>
+              <p class="contact__free" id="f-submit-note">Free, with no obligation.</p>
             </div>
             <div class="span-all" id="form-status" role="status" aria-live="polite"></div>
           </form>
